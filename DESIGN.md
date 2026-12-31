@@ -101,6 +101,19 @@ Die spielerischen Tendenzen und Platzverteilungen sind erste Testwerte.
 - Mehrere Exemplare derselben Fähigkeit dürfen gleichzeitig ausgerüstet sein.
   Jedes ausgerüstete Exemplar belegt einen Platz.
 
+### Kampfsystem
+
+- **Abklingzeiten.** Innerhalb eines Duells läuft die Zeit kontinuierlich.
+  Es gibt keine abwechselnden Züge. Jede Fähigkeit definiert ihre eigene
+  Abklingzeit. Synergien und individuelle Heldenfähigkeiten können diese
+  verkürzen.
+- **HP-Skalierung.** Die maximalen Lebenspunkte eines Helden im Kampf
+  müssen im Verlauf der Partie steigen. Idealerweise können Spieler durch
+  eigene Entscheidungen beeinflussen, wie sich ihre maximalen HP entwickeln.
+- **Decay.** Ein Decay-System muss jedes Duell in endlicher Zeit beenden,
+  selbst wenn sich beide Helden dauerhaft stärker heilen, als sie Schaden
+  erleiden.
+
 ### Herkunft und Disziplin
 
 Karten tragen zwei unabhängige Arten von Synergiezugehörigkeiten. Die Herkunft
@@ -251,8 +264,15 @@ die Auswahl passender Ersatzfähigkeiten.
 
 ## Offene Fragen für die nächsten Designrunden
 
-1. **Kampfsystem.** Wie funktionieren Angriffe, Abklingzeiten, Attribute,
-   Ressourcen, Statusveränderungen, Siegbedingungen und Lebenspunktverlust?
+1. **Kampfsystem.**
+   - Steigen die maximalen Kampf-HP pro Phase, pro Kampfrunde oder durch
+     Heldenlevel? Welche Entscheidungen kann der Spieler dabei treffen?
+   - Wann setzt Decay ein und wie wirkt er? Welche Builds begünstigt oder
+     benachteiligt die jeweilige Variante?
+   - Wie werden gleichzeitig einsatzbereite Fähigkeiten abgewickelt und
+     mehrere Verkürzungen der Abklingzeit verrechnet?
+   - Wie funktionieren Angriffe, Attribute, Ressourcen, Statusveränderungen,
+     Siegbedingungen und der Lebenspunktverlust bei einer Niederlage?
 2. **Fähigkeiten und Plätze.** Wie viele Plätze und Reservekarten besitzt
    ein Held? Lassen sich Plätze freischalten? Zählt die Reserve für Synergien?
 3. **Synergien.** Welche Herkünfte, Schwellenwerte und Effekte gibt es?

@@ -1,5 +1,9 @@
 # Hero by Accident – Stand des Spieldesigns
 
+**Wer durch Zufall zum Helden wird, bleibt dabei er selbst.** Die Figuren
+wachsen in ihre Rolle hinein. Gerade an ihren Eigenheiten erkennt man am
+Ende noch, wer sie zu Beginn des Abenteuers waren.
+
 Hero by Accident ist ein Singleplayer-Fantasy-Autobattler für acht Teilnehmer.
 Ein Mensch und sieben Bots entwickeln jeweils einen Helden durch einen
 fortlaufenden Draft. Die Kämpfe laufen automatisch ab. Der Spieler entscheidet,
@@ -15,6 +19,71 @@ Schneiden Spieler, die auf Kartenangebot, Arenen und Konkurrenz reagieren,
 Eine erkennbare Meta, unterschiedliche Stärkephasen und außergewöhnlich starke,
 seltene Kombinationen sind erwünscht. Auch ein früher Vorteil darf eine Partie
 entscheiden, selbst wenn er im Endgame keine Rolle mehr spielt.
+
+## Die ersten vier Helden des Prototyps
+
+Alle vier brechen aus eigenem Antrieb auf. Dass sie dabei zu Helden werden,
+hat keiner von ihnen geplant. Jeder Held erhält eine kurze Bio, die erzählt,
+warum er aufbricht. Der Ton darf von trockenem Humor bis zu einer stillen,
+persönlichen Geschichte reichen.
+
+Ein visuelles Erkennungsmerkmal verbindet die Porträtstufen. Es kann sich
+mit der Disziplin verändern oder gerade dadurch auffallen, dass es über
+alle Stufen gleich bleibt.
+
+### Der Waffenschmied
+
+> Nachdem auch der letzte Abenteurer des Dorfes im Kampf gefallen war,
+> brach dem örtlichen Waffenschmied die gesamte Kundschaft weg. Um seinen
+> Betrieb zu retten, beschloss er, fortan sein eigener Kunde zu sein.
+
+Der kräftige Schmied mit dem buschigen Bart ist pragmatisch, geschäftstüchtig
+und stolz auf sein Handwerk. Über dem rußverschmierten Gesicht trägt er
+seine **hochgeschobene Schmiedebrille**.
+
+### Die Bibliothekarin
+
+> Das Buch ist seit 317 Jahren überfällig. Mehrere schriftliche Mahnungen
+> blieben unbeantwortet. Sie hat beschlossen, sich persönlich darum zu kümmern.
+
+Die kleine, schmale ältere Dame trägt einen strengen Dutt und eine
+**Lesebrille an einer Kette**. Schmale Lippen und eine hochgezogene Augenbraue
+verraten, wie genau sie es mit ihren Pflichten nimmt. Aus der Ruhe bringen
+lässt sie sich kaum.
+
+### Der Kartograf
+
+> Er hat sein ganzes Leben damit verbracht, Karten zu zeichnen. Eines Tages
+> fragte ihn seine Tochter, was sich eigentlich jenseits des Kartenrandes
+> befindet. Er wusste es nicht.
+
+Der große, schlaksige Kartograf trägt eine **große zusammengerollte Karte**
+auf dem Rücken. Unter zerzaustem Haar blickt ein freundliches, wettergegerbtes
+Gesicht hervor. Er ist neugierig, besonnen und ein wenig verträumt.
+
+### Die Schneiderin
+
+> Ihr Sohn zog vor drei Jahren aus, um ein großer Abenteurer zu werden.
+> Seitdem hat sie nichts mehr von ihm gehört. Sie hat ihm einen neuen Mantel
+> genäht.
+
+Die rundliche Frau mittleren Alters hat warme Gesichtszüge und die Ärmel
+hochgekrempelt. Um den Hals trägt sie ihr **Maßband**, im Gepäck den
+**sorgfältig zusammengeschnürten Mantel**. Ihre Entschlossenheit wird
+leicht unterschätzt.
+
+### Spielerische Ausgangslage
+
+Alle Disziplinen stehen jedem Helden offen. Auch die Bibliothekarin soll
+als Assassinin und der Waffenschmied als Wassermagier erfolgreich sein können.
+Die spielerischen Tendenzen und Platzverteilungen sind erste Testwerte.
+
+| Held | Archetyp | Spielerische Tendenz | Aktiv | Passiv | Flexibel |
+|---|---|---|---:|---:|---:|
+| Waffenschmied | Krieger | Defensive, passive Fähigkeiten, Widerstandsfähigkeit | 3 | 4 | 1 |
+| Bibliothekarin | Magierin | Aktive Fähigkeiten, Abklingzeiten, komplexe Kombinationen | 5 | 2 | 1 |
+| Kartograf | Waldläufer | Flexible Builds, Vorteile beim Draft | 4 | 2 | 2 |
+| Schneiderin | Unterstützerin | Regeneration, Verstärkungen, langfristig wachsende Effekte | 3 | 3 | 2 |
 
 ## Vereinbarte Spielregeln
 
@@ -198,11 +267,37 @@ die Auswahl passender Ersatzfähigkeiten.
 
 ## Umsetzung und Gestaltung
 
+Deutsch und Englisch werden ab dem ersten Prototyp gemeinsam gepflegt.
+Neue Spieltexte erhalten in beiden Godot-Sprachdateien (`i18n/de.po` und
+`i18n/en.po`) denselben Schlüssel. Die Sprache lässt sich im Hauptmenü
+wechseln. Beim ersten Start gilt die Systemsprache, bei anderen Sprachen
+als Deutsch oder Englisch wird Englisch verwendet.
+
 Das Godot-4-Projekt enthält ein startfähiges Hauptmenü. Die Spielmechaniken
 sind noch nicht implementiert. Zunächst wird ohne grafische Assets entwickelt.
 Langfristig soll sich das Heldenporträt mit der dominierenden Disziplin verändern.
 Die Persönlichkeit des Helden bleibt dabei erkennbar, etwa beim verschlafenen
 Zauberer, der sich allmählich zum prächtig gerüsteten Ritter entwickelt.
+
+Als Stilreferenz für die Heldenporträts dienen die
+[Cartoon-Illustrationen von Chinomusso](https://de.fiverr.com/chinomusso/design-a-cartoon-character).
+Große Köpfe, markante schwarze Konturen und klare Farbflächen mit sparsamen
+Schatten sollen die Mimik auch im kleinen Avatar lesbar halten.
+
+Mit jeder Porträtstufe wirken die Helden ernster und souveräner. Ihre
+persönlichen Erkennungsmerkmale bleiben sichtbar. Die Stufe zeigt, wie weit der
+Held gekommen ist. Die dominante Disziplin prägt die Gestaltung der Details.
+
+- Dem verschlafenen Zauberer fallen anfangs fast die Augen zu. Mit jeder
+  Stufe wird sein Blick wacher und konzentrierter. Auf der höchsten Stufe
+  erinnert nur noch ein leichtes Hängen der Lider an den Schlafmützenblick.
+- Ein Held trägt anfangs eine Tasse mit einem Sprung. Mit jeder Stufe
+  wird sie hochwertiger. Auf dem Weg zum Ritter wird daraus schließlich
+  ein polierter Metallbecher mit demselben Wappen wie auf seinem Schild.
+
+Für den Prototyp verwenden wir kostenlose Platzhalter. Sobald das Spiel
+weit genug entwickelt ist und wir eine öffentliche Demo vorbereiten, planen
+wir erstmals Budget für professionelle Illustrationen ein.
 
 Für die Umsetzung sind getrennte Spiellogik und Darstellung, reproduzierbarer
 Zufall über Seeds, datengetriebene Inhalte und automatisierbare Headless-Tests

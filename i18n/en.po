@@ -1,0 +1,76 @@
+msgid ""
+msgstr ""
+"Language: en\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "NEW_GAME"
+msgstr "New Game"
+
+msgid "RESUME"
+msgstr "Continue"
+
+msgid "SETTINGS"
+msgstr "Settings"
+
+msgid "CREDITS"
+msgstr "Credits"
+
+msgid "QUIT_GAME"
+msgstr "Quit"
+
+msgid "FULLSCREEN"
+msgstr "Fullscreen"
+
+msgid "LANGUAGE"
+msgstr "Language"
+
+msgid "CREDIT_TEXT"
+msgstr "Hero by Accident\n\nEngine: Godot\nConcept art: OpenAI ImageGen"
+
+msgid "SELECT_HERO"
+msgstr "Choose Your Hero"
+
+msgid "GO_BACK"
+msgstr "Back"
+
+msgid "CONFIRM_PICK"
+msgstr "Confirm Choice"
+
+msgid "YOUR_PICK"
+msgstr "Your Choice"
+
+msgid "TO_MENU"
+msgstr "Main Menu"
+
+msgid "MAGE_NAME"
+msgstr "Wizard"
+
+msgid "MAGE_QUOTE"
+msgstr "“Five more minutes …”"
+
+msgid "BARBARIAN_NAME"
+msgstr "Barbarian"
+
+msgid "BARBARIAN_QUOTE"
+msgstr "“We've got time, Kurt.”"
+
+msgid "ARCHER_NAME"
+msgstr "Archer"
+
+msgid "ARCHER_QUOTE"
+msgstr "“I’ll write to Gran about this.”"
+
+msgid "EXPLORER_NAME"
+msgstr "Adventurer"
+
+msgid "EXPLORER_QUOTE"
+msgstr "“I know a shortcut.”"
+
+msgid "SLOT_ACTIVE"
+msgstr "Active"
+
+msgid "SLOT_PASSIVE"
+msgstr "Passive"
+
+msgid "SLOT_FLEX"
+msgstr "Flexible"

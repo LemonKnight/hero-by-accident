@@ -1,0 +1,37 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://main_menu.gd" id="1_menu"]
+
+[node name="MainMenu" type="CenterContainer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_menu")
+
+[node name="Menu" type="VBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Title" type="Label" parent="Menu"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.81, 0.48, 1)
+theme_override_font_sizes/font_size = 48
+text = "Hero by Accident"
+horizontal_alignment = 1
+
+[node name="NewGame" type="Button" parent="Menu"]
+custom_minimum_size = Vector2(240, 44)
+layout_mode = 2
+size_flags_horizontal = 4
+disabled = true
+text = "Neues Spiel"
+
+[node name="Quit" type="Button" parent="Menu"]
+custom_minimum_size = Vector2(240, 44)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Beenden"
+
+[connection signal="pressed" from="Menu/Quit" to="." method="_on_quit_pressed"]

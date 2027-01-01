@@ -14,7 +14,10 @@ const FRAME_COLORS = {
 	Rarity.EPIC: Color("c070ff"),
 	Rarity.LEGENDARY: Color("ffbf43"),
 }
-# The current placeholder pack contains each ability exactly once.
+const STEPS := [3, 2, 2, 1]
+const PICKS_PER_PHASE := [2, 1, 1, 1, 1]
+
+
 const RARITIES = {"BOLT": Rarity.RARE, "HAMMER": Rarity.RARE}
 # Atlas order, with sample cooldowns in seconds. Zero denotes a passive ability.
 const CARDS = {
@@ -58,6 +61,19 @@ class DeckCard:
 
 	func _init(id: String) -> void:
 		key = id
+
+var final_round := STEPS.size() * PICKS_PER_PHASE.size() + 1
+var steps_per_phase: int = STEPS.reduce(func(total: int, n: int): return total + n, 0)
+var battle := 1
+var step := 0
+var taken_count := 0
+var showing_battle := false
+var phase: int:
+	get: return floori(float(battle - 1) / STEPS.size())
+var steps_this_round: int:
+	get: return STEPS[(battle - 1) % STEPS.size()]
+var pick_limit: int:
+	get: return PICKS_PER_PHASE[phase]
 
 var hero: Dictionary
 var owned: Array[DeckCard] = []
@@ -291,7 +307,7 @@ func _card(key: String, small: bool, taken := false) -> Button:
 			art.draw.connect(_draw_cross.bind(art))
 			button.mouse_default_cursor_shape = CURSOR_ARROW
 			button.add_theme_stylebox_override("hover", button.get_theme_stylebox("normal"))
-		elif owned.size() < 6:
+		elif not showing_battle:
 			button.toggle_mode = true
 			button.toggled.connect(_toggle.bind(button))
 			art.draw.connect(_draw_selection.bind(art, button))
@@ -392,10 +408,12 @@ func _preview(key: String) -> void:
 func _deal() -> void:
 	var pack := CARDS.keys()
 	pack.shuffle()
+	pack.resize(steps_per_phase * pick_limit)
+	heading.text = "DRAFT_PICK" if pick_limit == 2 else "DRAFT_SINGLE"
 	# Simulate earlier picks before sorting so rarity cannot bias the draw.
-	for key in pack.slice(0, owned.size()):
+	for key in pack.slice(0, taken_count):
 		grid.add_child(_card(key, false, true))
-	var available := pack.slice(owned.size())
+	var available := pack.slice(taken_count)
 	available.sort_custom(func(a: String, b: String) -> bool:
 		return RARITIES.get(a, Rarity.COMMON) > RARITIES.get(b, Rarity.COMMON)
 	)
@@ -406,7 +424,7 @@ func _deal() -> void:
 
 func _toggle(enabled: bool, button: Button) -> void:
 	if enabled:
-		if picks.size() == 2:
+		if picks.size() == pick_limit:
 			var previous: Button = picks.pop_front()
 			previous.button_pressed = false
 		picks.append(button)
@@ -416,42 +434,73 @@ func _toggle(enabled: bool, button: Button) -> void:
 
 
 func _update_count() -> void:
-	progress.text = tr("DRAFT_ROUND") % (1 + floori(owned.size() / 2.0))
-	confirm.text = "%s  (%d/2)" % [tr("CONFIRM_PICK"), picks.size()]
-	confirm.disabled = picks.size() != 2
+	progress.text = tr("DRAFT_ROUND") % [phase + 1, battle, step + 1, steps_this_round]
+	confirm.text = "%s  (%d/%d)" % [tr("CONFIRM_PICK"), picks.size(), pick_limit]
+	confirm.disabled = picks.size() != pick_limit
+
+
+func _clear_grid() -> void:
+	if hovered:
+		_leave(hovered)
+	for child in grid.get_children():
+		grid.remove_child(child)
+		child.queue_free()
 
 
 func _confirm() -> void:
-	if picks.size() != 2:
+	if showing_battle:
+		if battle == final_round:
+			closed.emit()
+			return
+		battle += 1
+		if battle == final_round:
+			_show_battle()
+			return
+		showing_battle = false
+		step = 0
+		if (battle - 1) % STEPS.size() == 0:
+			taken_count = 0
+		_clear_grid()
+		_deal()
+		resume()
+		return
+
+	if picks.size() != pick_limit:
 		return
 	for button in picks:
 		var key: String = button.get_meta("key")
 		collection.add_child(_card(key, true))
 		owned.append(DeckCard.new(key))
 	_layout_deck()
-	if hovered:
-		_leave(hovered)
+	taken_count += picks.size()
 	picks.clear()
-	for child in grid.get_children():
-		grid.remove_child(child)
-		child.queue_free()
-	if owned.size() == 6:
-		heading.text = "DRAFT_DONE"
-		progress.hide()
-		confirm.hide()
-		_label(Label.new(), "DRAFT_READY", Rect2(210, 405, 520, 48), 21, GOLD)
-		grid.columns = 6
-		for card in owned:
-			grid.add_child(_card(card.key, false))
+	step += 1
+	_clear_grid()
+	if step == steps_this_round:
+		_show_battle()
 	else:
 		_deal()
+		resume()
+
+
+func _show_battle() -> void:
+	showing_battle = true
+	confirm.disabled = false
+	confirm.text = "TO_MENU" if battle == final_round else "DRAFT_SKIP"
+	if battle < final_round:
+		for card in owned.slice(-steps_this_round * pick_limit):
+			grid.add_child(_card(card.key, false))
+	progress.text = "DRAFT_DONE"
 	resume()
 
 
 func resume() -> void:
-	if confirm.visible:
-		_update_count()
-	var first := grid.get_child(owned.size() if confirm.visible else 0)
+	if showing_battle:
+		heading.text = tr("DRAFT_FINAL" if battle == final_round else "DRAFT_READY") % battle
+		confirm.grab_focus()
+		return
+	_update_count()
+	var first := grid.get_child(taken_count)
 	first.grab_focus()
 	if pinned_key.is_empty():
 		_pin(first.get_meta("key"))

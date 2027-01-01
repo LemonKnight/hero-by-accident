@@ -82,7 +82,7 @@ msgid "DRAFT_PICK"
 msgstr "Choose two cards"
 
 msgid "DRAFT_ROUND"
-msgstr "Pick %d / 3"
+msgstr "Phase %d · Round %d · %d/%d"
 
 msgid "DECK_DISCIPLINE"
 msgstr "Discipline"
@@ -139,10 +139,19 @@ msgid "DRAFT_COLLECTION"
 msgstr "Picked cards"
 
 msgid "DRAFT_DONE"
-msgstr "Your abilities"
+msgstr "Latest cards"
 
 msgid "DRAFT_READY"
-msgstr "Ready for the first battle"
+msgstr "Ready for battle %d"
+
+msgid "DRAFT_SINGLE"
+msgstr "Choose one card"
+
+msgid "DRAFT_SKIP"
+msgstr "Skip battle"
+
+msgid "DRAFT_FINAL"
+msgstr "Final · Round %d · Draft complete"
 
 msgid "DRAFT_COOLDOWN"
 msgstr "Cooldown  %d s"

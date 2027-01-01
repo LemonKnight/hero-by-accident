@@ -76,7 +76,8 @@ leicht unterschätzt.
 
 Alle Disziplinen stehen jedem Helden offen. Auch die Bibliothekarin soll
 als Assassinin und der Waffenschmied als Wassermagier erfolgreich sein können.
-Die spielerischen Tendenzen und Platzverteilungen sind erste Testwerte.
+Die Zahlen zeigen den bisherigen Prototyp ohne Supportplätze. Für das
+Zielmodell werden die Plätze einschließlich Supports neu verteilt.
 
 | Held | Archetyp | Spielerische Tendenz | Aktiv | Passiv | Flexibel |
 |---|---|---|---:|---:|---:|
@@ -94,17 +95,82 @@ Die spielerischen Tendenzen und Platzverteilungen sind erste Testwerte.
   bleiben außerhalb der Auswahl.
 - Karten sind Fähigkeiten. Aktive Fähigkeiten werden im Kampf automatisch
   eingesetzt. Passive Fähigkeiten können dauerhaft wirken oder auf Ereignisse
-  reagieren.
+  reagieren. Supportfähigkeiten verändern die direkt mit ihnen verbundene
+  Fähigkeit. Aktive und passive Fähigkeiten kommen aus dem regulären Draft
+  und lassen sich aufwerten. Supports werden beim Levelaufstieg freigeschaltet.
+  Für den ersten Test haben sie keine Sternestufen.
 - Jeder Held hat eine eigene Verteilung aktiver, passiver und flexibler Plätze.
   Flexible Plätze nehmen beide Fähigkeitstypen auf. Reaktive Fähigkeiten
-  verwenden passive oder flexible Plätze.
-- Mehrere Exemplare derselben Fähigkeit dürfen gleichzeitig ausgerüstet sein.
+  verwenden passive oder flexible Plätze. Jeder dieser Hauptplätze kann
+  eigene, fest zugeordnete Supportplätze besitzen. Die Belegung eines
+  flexiblen Platzes ändert die Zuordnung seiner Supportplätze nicht.
+- Mehrere Exemplare derselben Hauptfähigkeit dürfen gleichzeitig ausgerüstet sein.
   Jedes ausgerüstete Exemplar belegt einen Platz.
+
+### Supportplätze und Buildwechsel
+
+Ein Support belegt einen eigenen Platz und wirkt nur auf die Fähigkeit am
+zugehörigen Hauptplatz. Der Held legt die Verteilung fest. Hat ein Held
+zwei aktive Plätze mit zwei und drei Supportplätzen, lassen sich die fünf
+Supports nur im Verhältnis 2 zu 3 voll ausnutzen. Auch statische und
+reaktive passive Fähigkeiten können passende Supports erhalten.
+
+**Testaufbau mit neun Plätzen** im angestrebten Bereich von acht bis zehn
+Plätzen einschließlich Supports. Als Alternative zum folgenden Beispiel
+fünf Hauptplätze und vier Supportplätze für alle Helden testen. Die Zuordnung
+der Supportplätze bleibt heldenspezifisch.
+
+| Hauptplatz | Mögliche Belegung | Zugeordnete Supportplätze |
+|---|---|---:|
+| Aktiv | Feuerball | 2 |
+| Flexibel | Regeneration oder Heilzauber | 2 |
+| Passiv | Vitalität | 1 |
+| Flexibel | Angriff oder passive Verstärkung | 0 |
+
+Die Reserve soll gezielte Anpassungen erlauben. Gegen einen Gegner, der
+sich bei jedem Treffer heilt, könnte ein Feuerbuild viele kleine Treffer
+durch eine Explosion ersetzen. Im Test beobachten, ob ein bis drei Wechsel
+meist genügen und der Kern des Builds erhalten bleibt. Vorerst keine
+starre Wechselgrenze vorsehen.
+
+### Sichtbare Keywords und Kompatibilität
+
+**Die Keywords der Hauptfähigkeit entscheiden, welche Supports passen.**
+Herkunft und Disziplin bestimmen unabhängig davon die Synergiezugehörigkeit.
+Eine Fähigkeit der Disziplin Feuer verursacht beispielsweise nur dann
+Feuerschaden, wenn ihr Effekt das auch vorsieht.
+
+| Hauptfähigkeit | Sichtbare Keywords | Beispieleffekt |
+|---|---|---|
+| Feuerball | Aktiv · Zauber · Projektil · Schaden · Treffer | Verursacht 100 Schaden. |
+| Regeneration | Passiv · Trigger · Heilung | Heilt bei erlittenem Schaden 20 HP. |
+| Vitalität | Passiv · Attribut · Leben | Gewährt 100 maximale Kampf-HP. |
+
+Ein Support zeigt seine Voraussetzung in denselben Begriffen an.
+**Mehrfachausführung erfordert „Aktiv“ oder „Trigger“.** Damit kann sie
+Feuerball und Regeneration wiederholen. Vitalität hat keine Ausführung,
+die wiederholt werden könnte. Ein passender Attributssupport kann ihren
+Bonus dagegen um 50 % auf 150 Kampf-HP erhöhen.
+
+| Supportbeispiel | Voraussetzung | Wirkung |
+|---|---|---|
+| Mehrfachausführung | Aktiv **oder** Trigger | Führt den Effekt mehrfach aus. |
+| Verstärkung | Attribut | Erhöht den Attributsbonus. |
+| Lebensentzug | Schaden | Heilt abhängig vom verursachten Schaden. |
+| Brandbeschleuniger | Feuer **und** DoT | Verteilt denselben Brandschaden über kürzere Zeit. |
+
+Weitere Bedingungen können Keywords ausdrücklich ausschließen. Nur
+spielmechanisch relevante Keywords aufnehmen. In der Detailansicht stehen
+sie direkt unter dem Namen. Die kompakte Packansicht bleibt übersichtlich.
+Beim Draft und Ausrüsten passende Fähigkeiten hervorheben. Bei Bedarf
+erklärt ein Tooltip, welche Voraussetzung fehlt. Die Vorschau zeigt die
+modifizierten Werte. Auch Heldenfähigkeiten und Synergieboni können auf
+dieselben Keywords Bezug nehmen.
 
 ### Kampfsystem
 
 - **Abklingzeiten.** Innerhalb eines Duells läuft die Zeit kontinuierlich.
-  Es gibt keine abwechselnden Züge. Jede Fähigkeit definiert ihre eigene
+  Es gibt keine abwechselnden Züge. Jede aktive Fähigkeit definiert ihre eigene
   Abklingzeit. Synergien und individuelle Heldenfähigkeiten können diese
   verkürzen.
 - **HP-Skalierung.** Die maximalen Lebenspunkte eines Helden im Kampf
@@ -113,6 +179,36 @@ Die spielerischen Tendenzen und Platzverteilungen sind erste Testwerte.
 - **Decay.** Ein Decay-System muss jedes Duell in endlicher Zeit beenden,
   selbst wenn sich beide Helden dauerhaft stärker heilen, als sie Schaden
   erleiden.
+
+### Trigger und Auslösungsketten
+
+**Jeder konkrete Trigger darf pro Kette höchstens einmal auslösen.** Alle
+unmittelbaren Folgeereignisse beider Helden teilen dieselbe Kette, auch
+über verschiedene Zweige hinweg. Eine unabhängige reguläre Auslösung
+beginnt eine neue Kette. Für die Umsetzung pro Kette die bereits ausgelösten
+Trigger je ausgerüstetem Exemplar, Heldenfähigkeit und Synergiebonus erfassen.
+
+Beispielsweise löst erlittener Schaden eine Heilung aus. Ein Synergiebonus
+erlaubt kritische Heilungen. Ein weiterer Trigger reagiert auf die kritische
+Heilung mit einem Feuerball. Löst dessen Schaden über Lebensentzug erneut
+eine kritische Heilung aus, darf derselbe Feuerballtrigger in dieser Kette
+kein zweites Mal reagieren. Solche Verbindungen sollen unterschiedliche
+Builds ermöglichen. Im Test prüfen, ob generische Multiplikatoren wie
+kritische Trefferchance trotzdem in fast jedem Build zur Pflicht werden.
+
+**Auslösung und Ausführung unterscheiden.** Mehrfachausführung kann eine
+einmal ausgelöste Regeneration mehrfach heilen lassen. Der Trigger der
+Regeneration selbst wurde nur einmal ausgelöst.
+
+**Offene Testfrage zu periodischen Effekten.** Beginnt jeder einzelne
+Schadens- oder Heilungstick eine neue Kette? Dafür spricht, dass beide
+Seiten von häufigen Ereignissen profitieren können. Ein Brandtick mit
+10 Schaden kann eine gegnerische Heilung um 15 HP auslösen und gleichzeitig
+die offensiven Trigger des Angreifers aktivieren. Bei einer gemeinsamen Kette
+für den gesamten Zauber reagiert jeder Trigger höchstens einmal. Beide
+Varianten auf zeitversetzte Rückkopplungen prüfen, besonders wenn ein Tick
+einen weiteren Brand erzeugen kann. Die Kettengrenzen bei Mehrfachausführung
+und verzögerten Wiederholungen sind ebenfalls offen.
 
 ### Herkunft und Disziplin
 
@@ -126,6 +222,14 @@ Die sieben bisherigen Disziplinen sind **Nahkampf, Assassine, Fernkampf,
 Feuer, Wasser, Stärkung und Schwächung**. Beschwörungen bleiben vorerst außen
 vor. Die Liste der Herkünfte ist noch offen.
 
+**Umfang pro Partie.** Mindestens sechs Herkünfte (Origins) sollen zur
+Auswahl stehen. Mit acht könnte jeder Spieler eine eigene verfolgen. Mit
+sechs entsteht bei acht Spezialisten zwangsläufig Konkurrenz, auch wenn
+sie über unterschiedliche Disziplinen andere Karten priorisieren. Für den
+ersten Vergleich testen wir sechs Herkünfte und sieben Disziplinen. Das
+ergibt 42 mögliche Paare. Nicht jedes Paar muss gleich häufig vorkommen.
+Später könnten etwa sechs aus acht Herkünften pro Partie aktiv sein.
+
 Bei späteren Erweiterungen sollen ganze Disziplinen zwischen Partien rotieren.
 Wie viele gleichzeitig aktiv sind und wie Karten mit teilweise ausgeschlossenen
 Disziplinen behandelt werden, ist noch zu klären.
@@ -137,15 +241,22 @@ Für diesen Vergleich sollte der eigene Bonus unberücksichtigt bleiben.
 
 ### Aufwertungen
 
+**Arbeitsmodell für den nächsten Test.** Zwei identische Fähigkeiten
+derselben Stufe ergeben eine der nächsten Stufe. Wir testen 1–2–4 statt
+1–3–6 Exemplaren, damit auch bei größerer Vielfalt genügend Duplikate
+zusammenkommen. Die Synergiepunkte 2–3–5 sind ein separater Testvorschlag.
+
 | Stufe | Exemplare insgesamt | Belegte Plätze | Punkte je zugehöriger Synergie |
 |---|---:|---:|---:|
-| ★ | 1 | 1 | 1 |
-| ★★ | 3 | 1 | 2 |
-| ★★★ | 6 | 1 | 3 |
+| ★ | 1 | 1 | 2 |
+| ★★ | 2 | 1 | 3 |
+| ★★★ | 4 | 1 | 5 |
 
-**Aufwertungen sind irreversibel.** Wer drei einzelne Fähigkeiten kombiniert,
-gewinnt zwei freie Plätze, verliert aber je Zugehörigkeit einen Synergiepunkt
-und kann weniger einzelne Effekte auslösen.
+**Aufwertungen sind irreversibel.** Wer zwei ausgerüstete Exemplare
+kombiniert, gewinnt einen Platz und verliert je Zugehörigkeit einen Punkt.
+Vier einzelne ★ liefern 8 Punkte, zwei ★★ liefern 6 und eine ★★★ liefert 5.
+Gerade bei freien Plätzen können mehrere Auslösungen oder eine erreichte
+Synergieschwelle wichtiger sein als die höhere Sternstufe.
 
 | Modus | Verhalten |
 |---|---|
@@ -158,20 +269,29 @@ Synergiestufe vorführen und anschließend die Wahl des Modus anbieten.
 
 ### Gemeinsamer Kartenpool
 
-| Seltenheit | Exemplare pro Fähigkeit | Maximal mögliche ★★★-Exemplare in der Lobby |
-|---|---:|---:|
-| Gewöhnlich | 23 | 3 |
-| Selten | 17 | 2 |
-| Episch | 11 | 1 |
-| Legendär | 1 | 0 |
+Alle acht Sitze haben bis zu 48 Picks. Der reguläre Pool umfasst daher
+genau 384 Exemplare aktiver und passiver Fähigkeiten. Supports haben einen
+eigenen Vorrat. Erreicht die Partie Phase 5, liegen beim Öffnen der
+letzten Packs alle übrigen Karten im Umlauf. Ihre Verteilung bleibt geheim.
+Zusätzliche Eventkarten müssten separat berücksichtigt werden.
 
-Legendäre Fähigkeiten werden außerhalb des Drafts vergeben. Erwerb und
+**Zwei simulierte Varianten.** Die Angaben zählen Fähigkeiten × Exemplare.
+Die endgültige Seltenheitsverteilung ist offen.
+
+| Seltenheit | 42 Fähigkeiten | 48 Fähigkeiten | Max. ★★★ je Fähigkeit bei 1–2–4 |
+|---|---:|---:|---:|
+| Gewöhnlich | 14 × 12 | 16 × 12 | 3 |
+| Selten | 16 × 9 | 16 × 8 | 2 |
+| Episch | 12 × 6 | 16 × 4 | 1 |
+| Gesamt | 384 | 384 | |
+
+Legendäre Fähigkeiten sind Unikate außerhalb des Drafts. Erwerb und
 Zeitpunkt sind offen.
 
 **Gedraftete Karten kehren nie in den Pool zurück**, auch beim Ausscheiden
 ihres Besitzers. Wer sich auf Konkurrenz einlässt, trägt die Folgen dauerhaft.
-Haben drei Spieler etwa fünf, vier und zwei Exemplare einer epischen Fähigkeit
-gedraftet, kann keiner mehr durch den Draft sechs Exemplare erreichen.
+Gibt es nur vier Exemplare einer epischen Fähigkeit, genügt ein einziger
+gegnerischer Pick, um die eigene ★★★ im regulären Draft auszuschließen.
 
 Die verfügbare Anzahl jeder Fähigkeit ist jederzeit einsehbar. Sie umfasst
 ungeöffnete Exemplare und noch nicht gewählte Karten in zirkulierenden Packs.
@@ -180,23 +300,47 @@ Draftschritt werden die Zahlen für Mensch und Bots gleichzeitig aktualisiert.
 
 ### Ablauf einer Phase
 
-Bei acht Teilnehmern öffnet jeder ein Pack mit 16 Karten. Alle wählen jeweils
-zwei Karten und reichen den Rest weiter. Vor dem ersten Kampf einer Phase
-finden drei Auswahlen statt, danach jeweils eine zwischen zwei Kämpfen.
+**Arbeitsstand für den Spieltest.** Jede Phase umfasst vier PvP-Kämpfe.
+Vor den Kämpfen wird 3–2–2–1 Mal gewählt. Events können dazwischenliegen
+und zählen nicht als PvP-Runden. Zu Beginn jeder Phase öffnen alle acht
+Draftteilnehmer einschließlich der Ghosts je ein Pack. Die Packs wandern
+gemeinsam weiter, sobald alle Picks des Schritts feststehen.
 
-| Kampf der Phase | Packgrößen vor der Auswahl | Neue Karten | Karten dieser Phase insgesamt |
-|---:|---|---:|---:|
-| 1 | 16, 14, 12 | 6 | 6 |
-| 2 | 10 | 2 | 8 |
-| 3 | 8 | 2 | 10 |
-| 4 | 6 | 2 | 12 |
-| 5 | 4 | 2 | 14 |
-| 6 | 2 | 2 | 16 |
+Die Tabelle zeigt den Verlauf, wenn alle Karten nehmen. Wer stattdessen
+studiert, lässt mehr Karten für den nächsten Sitz im Pack. Die Zahl der
+Draftschritte bleibt gleich.
 
-Bei unveränderter Achterbesetzung sieht jeder jedes Pack genau einmal.
-Die letzten beiden Karten sind vorgegeben. Schon vor dem ersten Kampf ist
-eine Drei-Sterne-Fähigkeit theoretisch möglich, wenn alle drei Auswahlen
-je zwei Exemplare derselben Fähigkeit enthalten.
+| Kampf der Phase | Schritte | Phase 1, verfügbare Karten | Zuwachs | Ab Phase 2, verfügbare Karten | Zuwachs |
+|---:|---:|---|---:|---|---:|
+| 1 | 3 | 16 → 14 → 12 | +6 | 8 → 7 → 6 | +3 |
+| 2 | 2 | 10 → 8 | +4 | 5 → 4 | +2 |
+| 3 | 2 | 6 → 4 | +4 | 3 → 2 | +2 |
+| 4 | 1 | 2 | +2 | 1 | +1 |
+
+**Warum dieser Rhythmus?** Bis zu sechs Startkarten lassen schon vor dem ersten
+Kampf eine Richtung erkennen. Drei frühe Auswahlen geben auch später jeder
+Phase einen spürbaren Auftakt. Wer den Ablauf einmal gelernt hat, kann in
+jeder Phase gleich planen. Im Spieltest prüfen, ob die Wartezeit bis zum
+ersten Kampf passt. Ob Events zusätzliche Karten vergeben, bleibt offen.
+
+**Warum ab Phase 2 nur ein Pick?** Zwei Picks aus einem 8er-Pack würden
+bei acht Spielern nur vier Packs zeigen. Mit einem Pick sieht jeder alle
+acht Packs. Wer eine Aufwertung nimmt, muss unter Umständen dem
+Nachbarn eine starke Karte überlassen. Auch nach dem ersten Ausscheiden
+sieht jeder jedes Pack der Phase genau einmal.
+
+| Phase | PvP-Runden | Maximal erhaltene reguläre Karten vor dem jeweiligen Kampf, kumuliert |
+|---|---|---|
+| 1 | 1–4 | 6, 10, 14, 16 |
+| 2 | 5–8 | 19, 21, 23, 24 |
+| 3 | 9–12 | 27, 29, 31, 32 |
+| 4 | 13–16 | 35, 37, 39, 40 |
+| 5 | 17–20 | 43, 45, 47, 48 |
+| Mögliches Finale | 21 | 48, kein weiterer Draft |
+
+Beim frühestmöglichen Ausscheiden in Runde 7 hat ein Spieler damit bis zu
+23 der 48 regulären Karten. Im Test beobachten, ob bis dahin ein tragfähiger
+Build entsteht und spätere Einzelpicks noch interessante Entscheidungen bieten.
 
 Packs sollen garantierte Seltenheiten mit zufällig bestimmten Karten verbinden.
 Die Chance auf seltenere Fähigkeiten steigt im Verlauf der Partie.
@@ -215,11 +359,125 @@ Auch das gezielte Vorenthalten starker Karten ist eine mögliche Strategie.
 Die nächste Person kann aus den Kreuzen Rückschlüsse ziehen, kennt aber die
 Motive der Vorgänger nicht.
 
+**Frühe Aufwertungen sind erwünscht.** Schon vor dem ersten Kampf darf
+eine gewöhnliche ★★★ oder eine seltene ★★ entstehen. Wer zwei gewöhnliche
+Duplikate nimmt, lässt unter Umständen beide blauen Karten weiterwandern.
+Wer Blau priorisiert, kann auf ein zweites Exemplar spekulieren. Es gibt
+keine Sperre nach Runde und keine Garantie gleich starker Startbuilds.
+Im Test beide Fälle und ihr gemeinsames Auftreten getrennt erfassen.
+
 Im Spieltest prüfen, ob die höhere Einzelstärke seltener Karten gegen die
 bessere Verfügbarkeit gewöhnlicher Karten für Aufwertungen aufwiegt. Wie oft
 werden null, eine oder zwei blaue Karten gewählt und warum? Wenn beide blauen
 Karten unabhängig vom Helden fast immer die beste Wahl sind, fehlt der
 gewünschte Entscheidungsspielraum.
+
+### Studieren statt eine Karte zu nehmen
+
+Für jeden Pick kann ein aktiver Spieler eine Karte nehmen oder **Studieren**
+wählen. In Phase 1 sind pro Schritt zwei Karten, eine Karte plus einmal
+Studieren oder zweimal Studieren möglich. Ab Phase 2 gibt es einen Pick
+pro Schritt. Bereits erhaltene Karten lassen sich nicht in XP umwandeln.
+
+**Studieren verbraucht einen Pick und lässt alle noch verfügbaren Karten
+im Pack.** Man erhält Erfahrung, verzichtet aber auf eine eigene Karte
+und auf die Möglichkeit, mit diesem Pick einem Gegner eine Karte
+vorzuenthalten. Nur tatsächlich genommene Karten werden durchgekreuzt.
+Nach dem achten Schritt werden alle Restkarten dauerhaft aus dem Pool
+entfernt. Sie wandern weder weiter noch in spätere Phasen zurück.
+
+Studieren beispielsweise zwei der ersten sieben Spieler bei einem 8er-Pack,
+bleiben dem letzten drei Karten zur Wahl. Nimmt er eine, verfallen zwei.
+Studiert er ebenfalls, verfallen alle drei. Selbst die einzige übrige Karte
+kann genau zum eigenen Build passen. Die Entscheidung bleibt dann zwischen
+dieser Karte und Erfahrung.
+
+**Testwerte für Erfahrung.** Jeder abgeschlossene PvP-Kampf bringt unabhängig
+vom Ergebnis 4 XP. Auch Events können Erfahrung als Belohnung anbieten.
+Der Ertrag je Studieren sinkt pro Spieler innerhalb einer Phase und wird
+zu Beginn der nächsten Phase zurückgesetzt. Gesammelte XP bleiben erhalten.
+
+| Studieren in dieser Phase | 1. Mal | 2. Mal | 3. Mal | Danach |
+|---|---:|---:|---:|---:|
+| Zusätzliche XP | 4 | 2 | 1 | 0 |
+
+Wer in allen fünf Phasen einmal studiert, erhält 43 Karten und 20 zusätzliche
+XP. Bei dreimal pro Phase sind es 33 Karten und 35 XP. Im Test beobachten,
+ob der sinkende Ertrag genug Anreiz lässt, situative Konter für die Reserve
+zu wählen, sobald der Kern des Builds steht.
+
+**Balancingziel.** Ein- bis zweimal pro Phase zu studieren darf für
+erfahrene Spieler üblich sein. Wer zweimal pro Phase studiert, kommt über
+fünf Phasen auf 38 Karten und 30 zusätzliche XP. Entscheidend ist, ob das
+Angebot, die Konkurrenz und die nächste Levelschwelle den Zeitpunkt verändern.
+Ein drittes Mal zu studieren sollte eine bewusste Abwägung bleiben. Bei
+besonders guten Karten kann es sich lohnen, ganz darauf zu verzichten.
+
+### Event-XP und alternative Belohnungen
+
+Ein Event kann beispielsweise die Wahl zwischen 4 XP und der Festlegung
+einer zum Build passenden Arena anbieten. Für die Arena gelten die üblichen
+Regeln bei gegnerischen Festlegungen. Event-XP verändern den Zähler fürs
+Studieren nicht. Der nächste Pick bringt weiterhin genauso viel Erfahrung
+wie vor dem Event.
+
+| Entscheidung in einer Phase | XP aus Studieren | Event-XP | Zusätzliche XP | Für XP verwendete Picks |
+|---|---:|---:|---:|---:|
+| Dreimal studieren und Arena wählen | 7 | 0 | 7 | 3 |
+| Zweimal studieren und Arena wählen | 6 | 0 | 6 | 2 |
+| Einmal studieren und Event-XP wählen | 4 | 4 | 8 | 1 |
+| Nur Event-XP wählen | 0 | 4 | 4 | 0 |
+
+Wer einmal studiert und die Event-XP nimmt, erhält gegenüber dreimaligem
+Studieren zwei zusätzliche Karten und liegt am Phasenende bei sonst gleichen
+Bedingungen 1 XP vorn. Dafür entfällt die Arenawahl. Für die Supportauswahl
+kann trotzdem der andere Spieler zuerst an der Reihe sein, wenn er die
+Levelschwelle schon vor dem Event erreicht hat.
+
+### Levelaufstieg und Reihenfolge der Supportwahl
+
+Alle starten auf Level 1. Wer eine Schwelle erreicht, darf aus den noch
+verfügbaren Supports der zugehörigen Stufe wählen. Frühe Levelaufstiege
+geben damit Zugriff auf eine größere Auswahl. Der gewählte Support gehört
+zur eigenen Sammlung und kann auf passenden Plätzen ausgetauscht werden.
+
+| Level | Gesamt-XP als Testwert | Support-Tier |
+|---|---:|---|
+| 2 | 10 | C |
+| 3 | 26 | B |
+| 4 | 46 | A |
+| 5 | 70 | S |
+
+**Zusammenspiel mit dem Draft.** Die ersten Support-Tiers sollen den Vorteil
+frühen Levelns begrenzen. Später konkurriert der Zugang zu stärkeren Supports
+mit hochwertigeren Draftkarten. Im Test prüfen, ob sich frühes Studieren
+zuverlässig für mehrere Tiers auszahlt und ob unterschiedliche Builds
+innerhalb eines Tiers unterschiedliche Supports bevorzugen.
+
+**Die Auswahl erfolgt nach dem letzten Draftschritt vor dem Kampf.**
+Für jedes Level wird festgehalten, wann die XP-Schwelle erstmals erreicht
+wurde. Alle Entscheidungen eines Draftschritts gelten als gleichzeitig.
+
+1. Wer die Schwelle in einer früheren PvP-Runde erreicht, wählt zuerst.
+2. In derselben Runde hat der frühere Draftschritt Vorrang.
+3. Für denselben Schritt eine anfangs ausgeloste Reihenfolge testen.
+   Wer bei einem Gleichstand Vorrang erhält, rückt ans Ende dieser Reihenfolge.
+
+Klickgeschwindigkeit und überschüssige XP entscheiden die Reihenfolge nicht.
+Die genaue Einordnung von Kampf- und Event-XP sowie die Behandlung mehrerer
+Levelaufstiege auf einmal sind noch offen.
+
+**Beispiel vor Runde 3.** Zwei Spieler haben nach zwei Kämpfen je 8 XP
+und bisher keine Karte fürs Studieren ausgelassen. Einer studiert im ersten
+der beiden Draftschritte, der andere im zweiten. Beide erreichen 12 XP und
+haben gleich viele Karten. Der erste wählt seinen C-Support zuerst. Dafür
+hat er bei der potenziell besseren Kartenauswahl auf einen Pick verzichtet.
+Wer wartet, sieht mehr vom eigenen Draft und riskiert, dass ein gewünschter
+Support bereits vergeben ist.
+
+Im Test prüfen, ob dieser Vorteil frühes Studieren zu attraktiv macht.
+Offen sind die Zahl der Supports und Exemplare pro Tier sowie die Auswahl
+für den letzten Spieler, wenn kaum noch kompatible Supports übrig sind.
 
 ### Deckverwaltung und Gegnerübersicht im Draft
 
@@ -228,7 +486,7 @@ Beide Ansichten sind geplant. Ihre genaue Gestaltung bleibt offen. Beim
 
 **Eigenes Deck.** Beim Überfahren des eingekreisten i neben dem Deck erscheint
 eine Kurzstatistik. Sie trennt Herkunft und Disziplin und zählt je Synergie
-die Karten nach Sternstufe sowie aktive und passive Fähigkeiten. Karten mit
+die Karten nach Sternstufe sowie aktive, passive und Supportfähigkeiten. Karten mit
 mehreren Zugehörigkeiten zählen in jeder passenden Zeile, insgesamt nur einmal.
 
 Ein Klick auf das i öffnet die Deckverwaltung mit allen Karten, den belegten
@@ -246,18 +504,68 @@ nächste Gegner denkbar, sofern die Paarung bereits bekannt ist.
 
 Der Informationsstand wird zu Beginn des Drafts vor jedem Kampf festgehalten.
 Während aller drei Auswahlen vor dem ersten Kampf sieht man die gegnerischen
-Helden ohne Karten. Erst im Draft vor dem zweiten Kampf werden die sechs zuvor
-gewählten Karten sichtbar. Danach kommen pro Draft zwei weitere hinzu.
+Helden ohne Karten. Erst im Draft vor dem zweiten Kampf werden die zuvor
+gewählten Karten sichtbar. Die Tabelle zeigt Phase 1 ohne Studieren vor Aufwertungen.
 
-| Draft vor Kampf | 1 | 2 | 3 | 4 | 5 | 6 |
-|---|---:|---:|---:|---:|---:|---:|
-| Bisher gedraftete Exemplare in der ersten Phase vor Aufwertungen | 0 | 6 | 8 | 10 | 12 | 14 |
+| Draft vor Kampf | 1 | 2 | 3 | 4 |
+|---|---:|---:|---:|---:|
+| Sichtbare Exemplare je Gegner | 0 | 6 | 10 | 14 |
 
 Auch Sternstufen, Ausrüstung und Synergien beziehen sich auf denselben Stand.
 Die durchgekreuzten Karten im aktuellen Pack geben zusätzliche Hinweise, ohne
 die laufenden Entscheidungen einzelnen Gegnern zuzuordnen.
 
-### Arenen und Ausscheiden
+### Ghosts im Draft
+
+Wer ausscheidet, behält seinen Sitz als Ghost und draftet bis zum Partieende
+weiter. Ghosts nehmen immer Karten, studieren nie und wählen keine Supports.
+Angebrochene Packs laufen unverändert durch die Runde. Auch Picks
+der Ghosts bleiben dauerhaft aus dem Pool entfernt. So bleiben Kartenmenge
+und Packrotation planbar, selbst wenn nur noch zwei Helden kämpfen.
+
+Zuerst wählen alle aktiven Spieler und Bots gleichzeitig mit den üblichen
+Informationen. Dann wählen die Ghosts nacheinander mit voller Information.
+Sie sehen alle Packs, Decks und aktuellen Picks einschließlich der bisherigen
+Ghostentscheidungen. Die Reihenfolge für jeden Schritt neu auszulosen ist
+ein Vorschlag, damit kein Sitz dauerhaft zuerst entscheidet.
+
+**Prioritäten.** Nur bei Gleichstand entscheidet das nächste Kriterium.
+
+1. Höchste verfügbare Seltenheit.
+2. Beste Übereinstimmung mit den eigenen Synergien. Als ersten Test die
+   eigenen Punkte aller passenden Zugehörigkeiten addieren.
+3. Einem aktiven Gegner eine möglichst wertvolle Karte vorenthalten.
+   Das gilt auch, wenn keine Karte zu den eigenen Synergien passt.
+   Platz 1 bevorzugen und wiederholte Angriffe auf dieselbe Person abschwächen.
+4. Verbleibenden Gleichstand zufällig auflösen.
+
+**Testmodell für gezieltes Blockieren.** Für jedes Paar aus Karte und
+aktivem Gegner den erwarteten Nutzen mit einem Platzierungsfaktor und einem
+Faktor für bisherige Blockierungen multiplizieren. Eine unmittelbar mögliche
+★★★-Aufwertung kann mehr zählen als eine ★★-Aufwertung oder eine zusätzliche
+Synergiestufe. Das Paar mit dem höchsten positiven Wert bestimmt Karte und
+Ziel. Bei fehlendem Nutzen entscheidet der Zufall.
+
+Als Startwerte für Platz 1 bis 3 kommen 1,50 / 1,30 / 1,15 infrage, danach
+1,00. Bei 0 / 1 / 2 / mindestens 3 gezielten Blockierungen in den letzten
+acht Draftschritten wären die Faktoren 1,00 / 0,65 / 0,40 / 0,20.
+Alle Ghosts teilen die Historie und aktualisieren sie sofort, auch innerhalb
+desselben Schritts. Nur die gezielte Entscheidung in Schritt 3 zählt.
+So kann bereits der nächste Ghost bei vergleichbarem Nutzen ein anderes
+Ziel bevorzugen. Werte und Zeitfenster sind offen.
+
+**Darstellung.** Ausgeschiedene Helden in der Gegnerübersicht mit einem
+Geistsymbol kennzeichnen. Ein kurzer Tooltip genügt.
+
+> **Geist** · Draftet weiter und bevorzugt seltene Karten, dann eigene
+> Synergien. Bei Gleichstand nimmt er vor allem führenden Spielern wichtige
+> Karten weg.
+
+Das Regelwerk kann die vollständige Information, die Reihenfolge und den
+Ausgleich zwischen Zielen erklären. Die genaue Formel mit Beispielen wäre
+bei Bedarf Material für ein Wiki.
+
+### Arenen
 
 Die Standardarena jeder Phase ist von Beginn an bekannt. Ihre Kampfbedingungen
 fließen in die langfristige Planung ein. Eventbelohnungen können eine eigene
@@ -271,27 +579,168 @@ Diese Festlegungen sind öffentlich.
 | Beide wählen dieselbe Arena | Gemeinsame Wahl |
 | Unterschiedliche Festlegungen, einschließlich einer ausdrücklichen Standardwahl | Standardarena der Phase |
 
-Niederlagen kosten Lebenspunkte. Wie hoch der Verlust ausfällt und wie der
-Draft nach einer Eliminierung weiterläuft, ist noch offen.
+### Klone bei ungerader Spielerzahl
+
+Ghosts kämpfen nie. Bei einer ungeraden Zahl aktiver Spieler trifft der
+übrige Spieler auf den Klon eines anderen aktiven Helden. Das Original
+bestreitet parallel sein eigenes Duell. Nur dieses Duell zählt für seine
+Spieler-HP, Serien und permanenten Boni. Der Klon verschwindet nach dem
+Kampf und hat weder eigene Picks noch Belohnungen.
+
+Als Ausgangspunkt nach der Kampfvorbereitung den kampfrelevanten Zustand
+kopieren, einschließlich Fähigkeiten, Sternestufen, Synergien, Attributen
+und laufenden Effekten. Beide Kämpfe unabhängig auswürfeln. Klonkämpfe
+möglichst gleichmäßig verteilen und für die Gegnerhistorie des Betroffenen
+wie eine Begegnung mit dem Original zählen. Bei drei Spielern kann die
+Rolle des Klongegners reihum wechseln.
+
+### Spieler-HP und Partiedauer
+
+Kampf-HP entscheiden das einzelne Duell. Spieler-HP bestimmen, wer in der
+Partie bleibt. Eine Niederlage kostet einen **festen Betrag pro Phase**,
+der mit jeder Phase steigt. Gegen einen Klon gilt der volle Phasenschaden.
+Bei einem Sieg verliert man keine Spieler-HP. Der Sieg selbst gewährt
+keinen dauerhaften Zuwachs an Kampfstärke.
+
+Restleben und Kampfdauer beeinflussen den Verlust nicht. Ein Heiler kann
+mehrfach zwischen 10 % und 100 % seiner Kampf-HP schwanken. Der Zeitpunkt
+des letzten Heilimpulses sagt wenig darüber aus, wie knapp der Kampf war.
+
+**Erste Version** mit 45 Spieler-HP und ohne zusätzlichen Schaden durch
+Siegesserien. Startwert und Phasenschaden sind Balancingparameter.
+
+| Phase | 1 | 2 | 3 | 4 | 5 |
+|---|---:|---:|---:|---:|---:|
+| Schaden je Niederlage | 6 | 7 | 8 | 9 | 10 |
+
+**Ausscheiden.** Sobald die Spieler-HP auf null oder darunter fallen,
+scheidet der Spieler aus. Bei sechs Niederlagen zum Start bleiben
+45 − 4 × 6 − 2 × 7 = 7 HP. Die siebte Niederlage kostet die letzten 7 HP.
+Es gibt keinen Schutz bis zu einer bestimmten Runde. Wer für langfristige
+Skalierung frühe Niederlagen riskiert, kann damit auch früh scheitern.
+
+Sobald ein Sieger feststeht, endet die Partie. Runde 21 ist ein Ziel für
+die Schadenskurve. Die bisherigen Werte garantieren dieses Ende noch
+nicht. Beginnen etwa zwei Finalisten Runde 21 mit 16 und 1 HP, kann der
+erste bei unverändert 10 Schaden verlieren und mit 6 HP weiterspielen.
+Der Draftprototyp endet unabhängig davon nach der Anzeige für Runde 21.
 
 ## Vorläufige Balancingziele
 
-- **Partielänge.** Drei Phasen mit je sechs Kämpfen ergeben 18 reguläre
-  Kampfrunden. Wer alle Phasen durchspielt, erhält 48 Karten. Bei durchgehend
-  acht Teilnehmern werden insgesamt 384 Karten geöffnet. Das tatsächliche
-  Spielende und eine mögliche Verlängerung sind noch zu bestimmen.
+- **Partielänge.** Die Schadenswerte sollen ein erstes Ausscheiden ab
+  Kampf 7 und einen Sieger bis Kampf 21 ermöglichen. Bei Änderungen beide
+  Grenzen neu prüfen. Keine Phase muss mit einer bestimmten Häufigkeit
+  erreicht werden. Über fünf volle Phasen kommen 384 Karten in Umlauf.
+  Jeder für XP verwendete Pick verringert die Zahl genommener Karten um eins.
 - **Endgame.** Im Durchschnitt sind zwei bis vier Drei-Sterne-Fähigkeiten
   pro Finalist angestrebt, bei besonders günstigem Verlauf fünf bis sechs.
-- **Leistung.** Drei ★-Exemplare sollen zusammen grundsätzlich stärker sein
+- **Leistung.** Zwei ★-Exemplare sollen zusammen grundsätzlich stärker sein
   als ein ★★-Exemplar. Ein ★★★-Exemplar darf dagegen zwei ★★-Exemplare
   übertreffen. Synergieschwellen und die Anzahl einzelner Auslösungen können
   die Entscheidung trotzdem umkehren.
 - **Bots.** Unterschiedliche Risikobereitschaft, Planung und Flexibilität sollen
-  zu unterschiedlichen Draftentscheidungen führen. Bots spielen nach denselben
+  zu unterschiedlichen Draftentscheidungen führen. Aktive Bots spielen nach denselben
   Grundregeln wie der Mensch. Starre Strategien dienen als Vergleich für
   spätere Simulationen.
 
+### Erste Simulation der Aufwertungen
+
+[Draftsimulation](tests/draft_balance.mjs) mit `node tests/draft_balance.mjs 5000`
+ausführen. Drei Pools, zwei Aufwertungssysteme und vier Draftstrategien
+ergeben 120.000 Partien. Der Vergleichspool mit 20 Fähigkeiten enthält
+10 × 22 gewöhnliche, 6 × 18 seltene und 4 × 14 epische Exemplare.
+
+Die Tabelle zeigt ausgewogene Picks nach Seltenheit, Synergien und
+Duplikaten. Gezählt werden mögliche ★★★ bei maximaler Kombination aller
+Karten einschließlich Reserve. Die Startquote bezieht sich auf alle Spieler,
+die übrigen Werte auf aktive Spieler vor dem letzten simulierten Kampf.
+
+| Fähigkeiten | Exemplare | Mindestens eine ★★★ vor Kampf 1 | Ø ★★★ am Ende | Anteil mit 2–4 ★★★ |
+|---:|---|---:|---:|---:|
+| 20 | 1–3–6 | 2,9 % | 2,75 | 89,7 % |
+| 20 | 1–2–4 | 41,9 % | 6,28 | 4,4 % |
+| 42 | 1–3–6 | 0,5 % | 1,24 | 35,4 % |
+| 42 | 1–2–4 | 23,8 % | 4,12 | 62,0 % |
+| 48 | 1–3–6 | 0,3 % | 1,23 | 35,3 % |
+| 48 | 1–2–4 | 18,3 % | 4,01 | 65,4 % |
+
+Bei 42 Fähigkeiten und 1–2–4 reichen die Mittelwerte von 0,76 ★★★ bei
+zufälligen Picks über 2,99 bei Synergiefokus bis 4,78 bei Duplikatfokus.
+Mindestens eine epische ★★★ ist bei ausgewogenen Picks mit sechs Exemplaren
+im 42er-Pool für 13,9 % möglich, mit vier im 48er-Pool für 2,2 %.
+Deshalb auch fünf bis sechs epische Exemplare in größeren Pools testen.
+
+**Grenzen.** Die Simulation bildet den Stand vor Studieren und Supportwahl
+ab. Alle Picks ergeben Karten. Sie endet spätestens nach Kampf 20 und verwendet
+gleiche Siegchancen, vereinfachte Ghosts und nach Phase 1 zufällig verteilte
+Seltenheiten. Sie misst weder ausgerüstete Sternestufen noch den Nutzen der
+Synergiepunkte 2–3–5 oder den Einfluss eines starken Starts auf die Siegquote.
+
 ## Ideen für Karten und Events
+
+### Passive Fähigkeiten und dauerhafte Entwicklung
+
+**Wann will ich stark sein?** Wer einen begrenzten Platz für langfristige
+Entwicklung nutzt, riskiert heute Spieler-HP. Frühe Niederlagen kosten
+weniger als späte. Zugleich weiß niemand beim Draft, wie viele Kämpfe
+noch bleiben, um die Investition zurückzuverdienen.
+
+**Was kostet mich der nächste Sieg?** Ein starker Start kann dazu einladen,
+sofortigen Druck auszubauen. Nach einem schwachen Draft kann es sich lohnen,
+eine frühe Niederlage für mehr Wachstum hinzunehmen. Da eine knappe und
+eine deutliche Niederlage gleich viele Spieler-HP kosten, hängt die Abwägung
+besonders davon ab, ob ein zusätzlicher Kampfbonus das Ergebnis ändern kann.
+
+| Einschätzung vor dem Duell | Mögliche Entscheidung |
+|---|---|
+| Deutlich überlegen | Einen Platz für Wachstum freimachen, solange der Sieg wahrscheinlich bleibt. |
+| Knapp überlegen | Die unmittelbare Stärke behalten und den Sieg absichern. |
+| Knapp unterlegen | Einen Konter ausrüsten, der das Duell drehen kann. |
+| Deutlich unterlegen | Wenn die Spieler-HP reichen, die Niederlage riskieren und auf Wachstum setzen. |
+
+Im Test beobachten, ob die Gegnervorschau solche Wechsel auslöst und ob
+starke Starts zu oft gleichzeitig sichere Siege und maximale Skalierung
+erlauben. Als Vergleichsbasis bleibt der Phasenschaden ohne Serienbonus.
+
+| Beispielkarte | Sofort, solange ausgerüstet | Zuwachs nach dem Kampf |
+|---|---|---|
+| Krafttraining | +20 Angriffskraft | Keiner |
+| Gladiator | +15 Angriffskraft | +1 dauerhaft pro Sieg |
+| Lehrling | Keine Angriffskraft | +3 dauerhaft pro Kampf |
+
+Die Zahlen illustrieren das Verhältnis. Selbst mit acht Siegen liefert
+Gladiator vor Kampf 9 insgesamt +23, Lehrling bereits +24. Gladiator hilft
+dafür ab Kampf 1 beim Gewinnen. Wer den Siegbonus will, muss die Karte
+draften und einen Platz dafür einsetzen. Siegesabhängige Karten sollen
+langsamer wachsen als vergleichbare siegunabhängige Karten. Sie dürfen im
+Endgame ihren Platz vollständig verlieren und trotzdem gute frühe Picks sein.
+
+Auch Aktionen im Duell können Wachstum auslösen. **Unverwüstlich** könnte
+für jede einzelne Heilung um mindestens 20 HP dauerhaft 1 maximale Kampf-HP
+gewähren, höchstens fünfmal pro Kampf. Das Limit begrenzt den Vorteil langer
+Kämpfe. Zuwachs pro Runde, Sieg oder erfüllter Bedingung sind Designvarianten.
+
+**Arbeitsmodell für den Austausch.** Nur ausgerüstete Fähigkeiten erzeugen
+Fortschritt. Dauerhafte Boni gehören dem Helden bis zum Partieende. Beim
+Ablegen von Gladiator entfallen die 15 sofortigen Punkte, die verdienten
+Punkte bleiben. Aufwertungen könnten nur künftigen Zuwachs verbessern.
+
+### Siegesserien und verlierbare Stapel
+
+Als Variante können Siege Stapel auf einer Fähigkeit aufbauen. Eine Niederlage
+könnte alle Stapel, die Hälfte oder eine feste Anzahl kosten. Ein höherer
+Zuwachs pro Sieg kann dieses Risiko ausgleichen. Offen ist, ob eine Karte
+in der Reserve ihre Stapel geschützt behält und sie erst beim erneuten
+Ausrüsten wieder wirken. Das würde vor einem schwierigen Duell die Wahl
+zwischen aktueller Kampfstärke und dem Sichern der Stapel eröffnen.
+
+**Zusätzlicher Spielerschaden durch Siegesserien bleibt eine Testidee.**
+Die Ausgangsregel ist der feste Phasenschaden. Für einen Vergleich könnte
+ab Phase 3 der dritte und vierte Sieg in Folge je 1 zusätzlichen Schaden
+verursachen, ab dem fünften Sieg jeweils 2. So bleibt Runde 7 als früheste
+Eliminierung erhalten. Prüfen, ob frühe Stärke dadurch genug Druck auf
+langfristige Builds ausübt oder die Gegnerzuweisung zu viel Gewicht erhält.
+Auch Fähigkeiten allein könnten Serien spielerisch relevant machen.
 
 ### Wechselwirkungen zwischen Fähigkeiten
 
@@ -328,16 +777,22 @@ die Auswahl passender Ersatzfähigkeiten.
    - Wie werden gleichzeitig einsatzbereite Fähigkeiten abgewickelt und
      mehrere Verkürzungen der Abklingzeit verrechnet?
    - Wie funktionieren Angriffe, Attribute, Ressourcen, Statusveränderungen,
-     Siegbedingungen und der Lebenspunktverlust bei einer Niederlage?
+     Siegbedingungen und die Auflösung gleichzeitiger Eliminierungen?
 2. **Fähigkeiten und Plätze.** Wie viele Plätze und Reservekarten besitzt
    ein Held? Lassen sich Plätze freischalten? Zählt die Reserve für Synergien?
+   Darf derselbe Support mehrfach an einer Fähigkeit hängen? Kann ein
+   Support die Voraussetzung für einen weiteren herstellen, etwa wenn
+   Lebensentzug einem Feuerball einen Heilungseffekt hinzufügt?
 3. **Synergien.** Welche Herkünfte, Schwellenwerte und Effekte gibt es?
    Wie wirken sich rotierende Disziplinen auf die Heldenauswahl aus?
-4. **Eliminierungen.** Was passiert mit dem angebrochenen Pack eines
-   ausgeschiedenen Teilnehmers? Ein Vorschlag ist, es samt Restkarten zu
-   entfernen und künftig nur noch ein Pack pro aktivem Teilnehmer zu öffnen.
+4. **Ghosts und Finale.** Bleiben die Synergiepunkte eines Ghosts beim
+   Ausscheiden eingefroren oder verändern spätere Picks seine Präferenzen?
+   Wie bestimmen wir die aktuelle Rangfolge für Blockierungen? Welche
+   Schadensprogression sichert möglichst ohne Sonderregel einen Sieger bis
+   Runde 21? Was passiert, wenn dann noch mehrere Spieler übrig sind?
 5. **Kartenangebot.** Welche Anzahl unterschiedlicher Fähigkeiten und welche
-   Packverteilung unterstützen die angestrebten Aufwertungen?
+   Packverteilung unterstützen die angestrebten Aufwertungen? Wie oft
+   bleiben je Held Supportplätze mangels kompatibler Angebote ungenutzt?
 6. **Events und Economy.** Welche Rolle spielen PvE, Arenaentscheidungen,
    legendäre Fähigkeiten und mögliche Ressourcen?
 
@@ -349,10 +804,13 @@ Neue Spieltexte erhalten in beiden Godot-Sprachdateien (`i18n/de.po` und
 wechseln. Beim ersten Start gilt die Systemsprache, bei anderen Sprachen
 als Deutsch oder Englisch wird Englisch verwendet.
 
-Der Godot-4-Prototyp umfasst Hauptmenü, Heldenauswahl und die ersten drei
-Draftentscheidungen mit Platzhaltern. Derzeit enthält jedes Pack alle
-16 Beispielkarten einmal. Blitzschlag und Schmiedeglut sind vorläufig selten.
-Die Entscheidungen anderer Spieler werden simuliert.
+Der Godot-4-Prototyp umfasst Hauptmenü, Heldenauswahl und alle fünf
+Draftphasen. Die Kämpfe sind überspringbare Platzhalter. Ausscheiden und
+Events werden noch nicht simuliert. Das Startpack enthält alle 16 Beispielkarten
+einmal, spätere Packs eine zufällige Hälfte. Blitzschlag und Schmiedeglut
+sind vorläufig selten. Für jeden Schritt wird ein neues Beispielpack gemischt
+und die passende Anzahl früherer Picks zufällig markiert. Ein gemeinsamer
+Pool, tatsächlich zirkulierende Packs, Studieren und Supportwahl fehlen noch.
 
 **Lesbarkeit der Karten.** Der Rahmen vermittelt die Seltenheit auch bei
 Hover, Auswahl, im eigenen Deck und bei entnommenen Karten. Für gewöhnliche
@@ -402,14 +860,14 @@ entschieden.
 
 Der fortlaufende Draft ist die stärkste Idee des Konzepts. Jede Auswahl
 verändert das Angebot für die Konkurrenz. Die begrenzten Plätze und die
-irreversiblen Aufwertungen machen selbst den dritten identischen Fund zu
+irreversiblen Aufwertungen machen bereits den zweiten identischen Fund zu
 einer Entscheidung. Ob diese Entscheidungen über viele Partien interessant
 bleiben, ist die wichtigste ungeprüfte Annahme.
 
 | Risiko | Worauf wir beim Testen achten sollten |
 |---|---|
-| Zu wenig brauchbare Karten | Wie oft passen weder Effekte noch Platztypen oder Synergien zum Build? Die letzte Zuteilung ohne Auswahl separat betrachten. |
-| Zu seltene Aufwertungen | Drei ★★★-Fähigkeiten binden 18 von höchstens 48 Picks im Drei-Phasen-Modell. Messen, wie oft überhaupt sechs Exemplare angeboten werden und wie oft Spieler sie bewusst wählen und kombinieren. |
+| Zu wenig brauchbare Karten | Wie oft passen weder Effekte noch Platztypen oder Synergien zum Build? Im letzten Schritt verbleibende Auswahl und Häufigkeit des Studierens messen. |
+| Häufigkeit der Aufwertungen | Drei ★★★ binden bei 1–2–4 zwölf von höchstens 48 Picks. Messen, wie oft Spieler vier Exemplare sehen, wählen, kombinieren und tatsächlich ausrüsten. |
 | Vorhersehbare oder beliebige Bots | Starre Bots lassen sich ausnutzen. Bei zufälligen Picks verlieren Draftsignale ihren Wert. Prüfen, ob ein Bot auf Konkurrenz reagiert und wann sich ein Wechsel auszahlt. |
 | Undurchsichtige Kämpfe | Können Spieler nach einer Niederlage den entscheidenden Effekt benennen und eine andere Draft- oder Ausrüstungsentscheidung vorschlagen? |
 | Zu viel Verwaltungsaufwand | Beobachten, wie häufig Spieler die Poolübersicht konsultieren müssen und ob sie vor einer Aufwertung den Verlust einer Synergiestufe erkennen. |
@@ -422,7 +880,7 @@ Aufwertungen schwieriger werden. Beide Auswirkungen gemeinsam beurteilen.
 
 ## Empfohlene nächste Schritte
 
-**Nächster Meilenstein ist eine spielbare Phase mit sechs Kämpfen.** Nach der
+**Nächster Meilenstein ist eine spielbare Phase mit vier Kämpfen.** Nach der
 Heldenwahl und den drei ersten Auswahlen folgen Ausrüstung, automatischer
 Kampf und Ergebnis. Danach geht es mit demselben Deck und den Folgen des
 Kampfes zurück in den Draft, bis die Phase endet. Zunächst dürfen Fähigkeiten
@@ -441,9 +899,9 @@ Der folgende Prototyp ist ein Vorschlag. Das Betaziel bleibt davon unberührt.
    festlegen. Dazu gehören die Reihenfolge von Aktionen und Reaktionen,
    das Kampfende und der Lebenspunktverlust. Am Beispiel von Selbstschaden
    und Heilung prüfen, ob Spieler das Ergebnis nachvollziehen können.
-2. **Eine vollständige Partie spielbar machen.** Acht Teilnehmer, drei Phasen,
-   eine neutrale Arena, 20–30 Fähigkeiten sowie je drei bis vier Herkünfte
-   und Disziplinen erproben. Alle drei Sternestufen und die Konkurrenz im
+2. **Eine vollständige Partie spielbar machen.** Acht Teilnehmer, fünf Phasen,
+   eine neutrale Arena, 42–48 Fähigkeiten sowie sechs Herkünfte und
+   sieben Disziplinen erproben. Alle drei Sternestufen und die Konkurrenz im
    Draft gehören in diesen Test. Events, Economy, legendäre Fähigkeiten und
    grafische Assets können warten.
 3. **Den Kartenpool simulieren.** Mit denselben Start-Seeds unterschiedliche
@@ -498,8 +956,9 @@ Mensch und Bot sollten dieselben Spielaktionen einreichen. Die Spiellogik
 prüft etwa, ob ein Pick aus dem aktuellen Pack stammt und ob für eine
 Aufwertung genug Exemplare vorliegen. Jeder Teilnehmer sieht nur die für
 ihn freigegebenen Informationen. Das lässt sich bereits lokal testen, indem
-Bots ausschließlich mit der öffentlichen Poolübersicht, dem eigenen Pack
-und den übrigen für sie sichtbaren Daten entscheiden.
+aktive Bots ausschließlich mit der öffentlichen Poolübersicht, dem eigenen
+Pack und den übrigen für sie sichtbaren Daten entscheiden. Erst die separate
+Auswertung der Ghosts erhält den vollständigen Draftzustand.
 
 Reproduzierbare Simulationen und protokollierbare Entscheidungen helfen
 schon bei der Fehlersuche im Singleplayer. Eine Netzwerkschicht ist für den

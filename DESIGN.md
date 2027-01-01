@@ -201,6 +201,62 @@ je zwei Exemplare derselben Fähigkeit enthalten.
 Packs sollen garantierte Seltenheiten mit zufällig bestimmten Karten verbinden.
 Die Chance auf seltenere Fähigkeiten steigt im Verlauf der Partie.
 
+**Startpacks als Balancingtest.** Jedes der acht Startpacks enthält genau
+zwei seltene (blaue) und 14 gewöhnliche Karten. Das ergibt 16 seltene und
+112 gewöhnliche Karten in der Lobby. Die Garantie gilt beim Öffnen. Beim
+Weiterreichen werden bereits entnommene blaue Karten nicht ersetzt. Alle
+16 Karten bleiben erkennbar. Entnommene Karten stehen vorne und tragen ein
+rotes X. Danach folgen die verfügbaren Karten nach absteigender Seltenheit.
+
+Die beiden seltenen Karten müssen keine gemeinsame Synergie haben. Wer früh
+eine Buildrichtung verfolgt, kann zwei passende gewöhnliche Karten wählen,
+eine davon mit einer blauen kombinieren oder beide blauen Karten nehmen.
+Auch das gezielte Vorenthalten starker Karten ist eine mögliche Strategie.
+Die nächste Person kann aus den Kreuzen Rückschlüsse ziehen, kennt aber die
+Motive der Vorgänger nicht.
+
+Im Spieltest prüfen, ob die höhere Einzelstärke seltener Karten gegen die
+bessere Verfügbarkeit gewöhnlicher Karten für Aufwertungen aufwiegt. Wie oft
+werden null, eine oder zwei blaue Karten gewählt und warum? Wenn beide blauen
+Karten unabhängig vom Helden fast immer die beste Wahl sind, fehlt der
+gewünschte Entscheidungsspielraum.
+
+### Deckverwaltung und Gegnerübersicht im Draft
+
+Beide Ansichten sind geplant. Ihre genaue Gestaltung bleibt offen. Beim
+Öffnen und Schließen bleiben das Pack und die markierten Karten erhalten.
+
+**Eigenes Deck.** Beim Überfahren des eingekreisten i neben dem Deck erscheint
+eine Kurzstatistik. Sie trennt Herkunft und Disziplin und zählt je Synergie
+die Karten nach Sternstufe sowie aktive und passive Fähigkeiten. Karten mit
+mehreren Zugehörigkeiten zählen in jeder passenden Zeile, insgesamt nur einmal.
+
+Ein Klick auf das i öffnet die Deckverwaltung mit allen Karten, den belegten
+und freien Plätzen sowie der Reserve. Dort kann man Fähigkeiten austauschen
+und Karten aufwerten. Vor einer irreversiblen Aufwertung soll eine Vorschau
+zeigen, wie sich Platzbedarf und Synergiepunkte ändern. Sobald die Schwellen
+feststehen, kann die Übersicht auch den Abstand zur nächsten Stufe anzeigen.
+Ob Reservekarten Synergiepunkte liefern, ist noch offen.
+
+**Gegner.** Der Zugang liegt in der unteren Leiste neben „Zum Hauptmenü“.
+Die Übersicht zeigt die Helden aller Gegner und ihr gesamtes Deck einschließlich
+Reserve. Die zuletzt ausgerüsteten Fähigkeiten sind markiert. Zu jedem Gegner
+gehört eine Synergieübersicht. Als weitere Angaben sind Lebenspunkte und der
+nächste Gegner denkbar, sofern die Paarung bereits bekannt ist.
+
+Der Informationsstand wird zu Beginn des Drafts vor jedem Kampf festgehalten.
+Während aller drei Auswahlen vor dem ersten Kampf sieht man die gegnerischen
+Helden ohne Karten. Erst im Draft vor dem zweiten Kampf werden die sechs zuvor
+gewählten Karten sichtbar. Danach kommen pro Draft zwei weitere hinzu.
+
+| Draft vor Kampf | 1 | 2 | 3 | 4 | 5 | 6 |
+|---|---:|---:|---:|---:|---:|---:|
+| Bisher gedraftete Exemplare in der ersten Phase vor Aufwertungen | 0 | 6 | 8 | 10 | 12 | 14 |
+
+Auch Sternstufen, Ausrüstung und Synergien beziehen sich auf denselben Stand.
+Die durchgekreuzten Karten im aktuellen Pack geben zusätzliche Hinweise, ohne
+die laufenden Entscheidungen einzelnen Gegnern zuzuordnen.
+
 ### Arenen und Ausscheiden
 
 Die Standardarena jeder Phase ist von Beginn an bekannt. Ihre Kampfbedingungen
@@ -293,8 +349,25 @@ Neue Spieltexte erhalten in beiden Godot-Sprachdateien (`i18n/de.po` und
 wechseln. Beim ersten Start gilt die Systemsprache, bei anderen Sprachen
 als Deutsch oder Englisch wird Englisch verwendet.
 
-Das Godot-4-Projekt enthält ein startfähiges Hauptmenü. Die Spielmechaniken
-sind noch nicht implementiert. Zunächst wird ohne grafische Assets entwickelt.
+Der Godot-4-Prototyp umfasst Hauptmenü, Heldenauswahl und die ersten drei
+Draftentscheidungen mit Platzhaltern. Derzeit enthält jedes Pack alle
+16 Beispielkarten einmal. Blitzschlag und Schmiedeglut sind vorläufig selten.
+Die Entscheidungen anderer Spieler werden simuliert.
+
+**Lesbarkeit der Karten.** Der Rahmen vermittelt die Seltenheit auch bei
+Hover, Auswahl, im eigenen Deck und bei entnommenen Karten. Für gewöhnliche
+Karten ist schlichtes graues Metall vorgesehen, für seltene Blau mit silbernen
+Details, für epische Violett mit Ornamenten und für legendäre individuelles
+Gold. Im Prototyp genügen Farbe und Rahmenstärke. Ein Häkchen kennzeichnet
+die aktuelle Auswahl. Sterne stehen für Aufwertungen, kleine Symbole sollen
+später Synergien anzeigen. Eigene Illustrationen entstehen erst für erprobte
+Fähigkeiten und sollen Wirkung, Herkunft und Humor der Spielwelt vermitteln.
+
+Beim Überfahren einer Karte erscheint kurz deren Detailansicht. Sobald die
+Maus keine Karte mehr berührt, erscheint wieder die zuletzt angeklickte Karte.
+Das gilt auch für das überlappend dargestellte Deck. Erklärungen zu
+Schlüsselwörtern und Heldenfähigkeiten sind später per Tooltip vorgesehen.
+
 Langfristig soll sich das Heldenporträt mit der dominierenden Disziplin verändern.
 Die Persönlichkeit des Helden bleibt dabei erkennbar, etwa beim verschlafenen
 Zauberer, der sich allmählich zum prächtig gerüsteten Ritter entwickelt.
@@ -348,6 +421,19 @@ Partien führen. Bei einem größeren Pool steigt die Vielfalt, während gezielt
 Aufwertungen schwieriger werden. Beide Auswirkungen gemeinsam beurteilen.
 
 ## Empfohlene nächste Schritte
+
+**Nächster Meilenstein ist eine spielbare Phase mit sechs Kämpfen.** Nach der
+Heldenwahl und den drei ersten Auswahlen folgen Ausrüstung, automatischer
+Kampf und Ergebnis. Danach geht es mit demselben Deck und den Folgen des
+Kampfes zurück in den Draft, bis die Phase endet. Zunächst dürfen Fähigkeiten
+und Gegner vereinfacht sein. Jede größere Etappe soll direkt ausprobierbar
+sein. Beobachten, ob die erste Kampfentscheidung zu lange auf sich warten
+lässt, ob man beim Kampf mitfiebert und ob man das nächste Pack öffnen will.
+
+Helden, Fähigkeiten, Seltenheiten und Synergien schrittweise als austauschbare
+Daten definieren. Draft, Deckverwaltung und Kampf sollen denselben Spielzustand
+nutzen. Die Oberfläche zeigt diesen Zustand an und übermittelt Entscheidungen.
+So lassen sich Inhalte erweitern, sobald der Ablauf mit wenigen Karten trägt.
 
 Der folgende Prototyp ist ein Vorschlag. Das Betaziel bleibt davon unberührt.
 

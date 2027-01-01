@@ -19,13 +19,13 @@ config/features=PackedStringArray("4.5", "GL Compatibility")
 window/size/viewport_width=960
 window/size/viewport_height=540
 window/stretch/mode="canvas_items"
+window/stretch/aspect="keep"
 
 [internationalization]
 
 locale/translations=PackedStringArray("res://i18n/de.po", "res://i18n/en.po")
-locale/fallback="en"
 
 [rendering]
 
 renderer/rendering_method="gl_compatibility"
-environment/defaults/default_clear_color=Color(0.055, 0.075, 0.12, 1)
+environment/defaults/default_clear_color=Color(0, 0, 0, 1)

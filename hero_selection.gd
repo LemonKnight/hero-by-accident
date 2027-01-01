@@ -4,11 +4,17 @@ signal confirmed(hero: Dictionary)
 signal closed
 
 const HEROES = [
-	{"id":"mage", "title":"MAGE_NAME", "quote":"MAGE_QUOTE", "slots":[5,2,1], "color":"b39af8"},
-	{"id":"barbarian", "title":"BARBARIAN_NAME", "quote":"BARBARIAN_QUOTE", "slots":[3,4,1], "color":"ff997a"},
-	{"id":"archer", "title":"ARCHER_NAME", "quote":"ARCHER_QUOTE", "slots":[4,2,2], "color":"72d8bb"},
-	{"id":"explorer", "title":"EXPLORER_NAME", "quote":"EXPLORER_QUOTE", "slots":[3,2,3], "color":"f8cc72"},
+	{"id":"librarian", "title":"LIBRARIAN_NAME", "quote":"LIBRARIAN_QUOTE", "slots":[5,2,1], "color":"b39af8"},
+	{"id":"weaponsmith", "title":"WEAPONSMITH_NAME", "quote":"WEAPONSMITH_QUOTE", "slots":[3,4,1], "color":"ff997a"},
+	{"id":"tailor", "title":"TAILOR_NAME", "quote":"TAILOR_QUOTE", "slots":[3,3,2], "color":"72d8bb"},
+	{"id":"cartographer", "title":"CARTOGRAPHER_NAME", "quote":"CARTOGRAPHER_QUOTE", "slots":[4,2,2], "color":"f8cc72"},
 ]
+const AVATARS = {
+	"librarian": preload("res://assets/avatars/bibliothekarin.png"),
+	"weaponsmith": preload("res://assets/avatars/waffenschmied.png"),
+	"tailor": preload("res://assets/avatars/schneiderin.png"),
+	"cartographer": preload("res://assets/avatars/kartograf.png"),
+}
 const GOLD = Color("ffcf7a")
 var cards := HBoxContainer.new()
 var heading := Label.new()
@@ -65,20 +71,43 @@ func _ready() -> void:
 	cards.get_child(0).grab_focus()
 
 
+func animate_cards(tween: Tween) -> void:
+	tween.tween_callback(_prepare_cards)
+	tween.tween_property(heading, "modulate:a", 1.0, 0.18)
+	for i in cards.get_child_count():
+		var card := cards.get_child(i) as Button
+		var delay := i * 0.15
+		tween.parallel().tween_property(card, "rotation", 0.0, 0.38).set_delay(delay).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+		tween.parallel().tween_property(card, "scale", Vector2.ONE * 1.05, 0.33).set_delay(delay).set_trans(Tween.TRANS_SINE)
+		tween.parallel().tween_property(card, "scale", Vector2.ONE, 0.1).set_delay(delay + 0.33).from(Vector2.ONE * 1.05)
+	for button in [back, accept]:
+		tween.parallel().tween_property(button, "modulate:a", 1.0, 0.14).set_delay(0.59)
+
+
+func _prepare_cards() -> void:
+	for control in [heading, back, accept]:
+		control.modulate.a = 0.0
+	for card in cards.get_children():
+		card.pivot_offset = card.size * 0.5
+		card.scale = Vector2.ZERO
+		card.rotation = TAU if card.get_index() % 2 else -TAU
+	modulate.a = 1.0
+
+
+func finish_cards() -> void:
+	for control in [self, heading, back, accept]:
+		control.modulate.a = 1.0
+	for card in cards.get_children():
+		card.scale = Vector2.ONE
+		card.rotation = 0.0
+
+
 func _select(card: Button) -> void:
 	choice = card
 	accept.disabled = false
 
 
 func _confirm() -> void:
-	for card in cards.get_children():
-		card.visible = card == choice
-	choice.disabled = true
-	choice.add_theme_stylebox_override("disabled", choice.get_theme_stylebox("pressed"))
-	heading.text = "YOUR_PICK"
-	accept.hide()
-	back.text = "TO_MENU"
-	back.grab_focus()
 	confirmed.emit(choice.get_meta("hero"))
 
 
@@ -95,7 +124,7 @@ func _line(card: Button, value: String, y: int, size_px: int, color: Color) -> v
 
 func _draw_card(card: Button, hero: Dictionary) -> void:
 	var accent := Color(hero.color)
-	_portrait(card, hero.id, accent)
+	card.draw_texture_rect(AVATARS[hero.id], Rect2(56, 10, 148, 148), false)
 	_line(card, tr(hero.title), 183, 23, accent)
 	_line(card, tr(hero.quote), 211, 16, Color.WHITE)
 	card.draw_line(Vector2(22,231), Vector2(238,231), Color("526580"))
@@ -105,56 +134,3 @@ func _draw_card(card: Button, hero: Dictionary) -> void:
 			labels[i], HORIZONTAL_ALIGNMENT_CENTER, 71, 15, Color("c2d1e8"))
 		card.draw_string(card.get_theme_default_font(), Vector2(23+i*71,283),
 			str(hero.slots[i]), HORIZONTAL_ALIGNMENT_CENTER, 71, 20, Color.WHITE)
-
-
-# Simple placeholder portraits, drawn at the card's native resolution.
-func _portrait(c: Button, id: String, accent: Color) -> void:
-	var ink := Color("111522")
-	var skin := Color("ffcf9c")
-	c.draw_circle(Vector2(130,87), 65, accent.darkened(0.48))
-	c.draw_circle(Vector2(130,96), 49, ink)
-	c.draw_circle(Vector2(130,96), 44, skin)
-	match id:
-		"mage":
-			c.draw_colored_polygon(PackedVector2Array([Vector2(79,71), Vector2(120,14),
-				Vector2(171,29), Vector2(145,34), Vector2(178,71)]), accent)
-			c.draw_line(Vector2(65,71),Vector2(192,71),accent,10)
-			c.draw_circle(Vector2(131,126),21,Color("ede6de"))
-		"barbarian":
-			for x in [87,173]:
-				c.draw_line(Vector2(x,71),Vector2(x+(x-130)*0.4,32),Color.ANTIQUE_WHITE,15)
-			c.draw_arc(Vector2(130,90),40,PI,TAU,32,accent,20,true)
-			# Kurt rides on the helmet.
-			c.draw_line(Vector2(116,41), Vector2(151,41), Color("bddc85"), 8)
-			c.draw_circle(Vector2(129,31), 13, ink)
-			c.draw_circle(Vector2(129,31), 11, Color("f5bd68"))
-			c.draw_arc(Vector2(129,31), 6, 0, 5, 16, ink, 2, true)
-			for tip in [Vector2(146,25), Vector2(156,27)]:
-				c.draw_line(Vector2(149,41), tip, Color("bddc85"), 3)
-				c.draw_circle(tip, 4, Color.WHITE)
-				c.draw_circle(tip, 2, ink)
-		"archer":
-			c.draw_arc(Vector2(130,94),48,PI-0.6,TAU+0.6,32,accent,13,true)
-			# Letter tucked into the cloak.
-			c.draw_rect(Rect2(151,120,40,27), ink)
-			c.draw_rect(Rect2(153,122,36,23), Color.ANTIQUE_WHITE)
-			c.draw_polyline(PackedVector2Array([Vector2(153,122), Vector2(171,135),
-				Vector2(189,122)]), ink, 2)
-			c.draw_circle(Vector2(171,135), 5, Color("bd4242"))
-		"explorer":
-			c.draw_rect(Rect2(93,39,74,34),accent)
-			c.draw_line(Vector2(66,72),Vector2(194,72),accent,10)
-			c.draw_line(Vector2(94,60),Vector2(166,60),ink,7)
-	for x in [108,152]:
-		var eye := Vector2(x,96)
-		c.draw_circle(eye,14,ink)
-		c.draw_circle(eye,11,Color.WHITE)
-		var gaze := Vector2(1,-5) if id == "barbarian" else Vector2(3,2)
-		c.draw_circle(eye+gaze,6,ink)
-		if id == "mage":
-			c.draw_rect(Rect2(x-14,81,28,15),skin)
-			c.draw_line(eye-Vector2(15,0),eye+Vector2(15,0),ink,4)
-	if id == "barbarian":
-		c.draw_arc(Vector2(130,114),12,0.3,PI-0.3,16,ink,4,true)
-	else:
-		c.draw_line(Vector2(121,123),Vector2(139,118 if id == "explorer" else 123),ink,4)

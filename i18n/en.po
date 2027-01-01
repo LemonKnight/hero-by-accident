@@ -21,6 +21,9 @@ msgstr "Quit"
 msgid "FULLSCREEN"
 msgstr "Fullscreen"
 
+msgid "TRANSITIONS"
+msgstr "Enable transition animations"
+
 msgid "LANGUAGE"
 msgstr "Language"
 
@@ -42,29 +45,29 @@ msgstr "Your Choice"
 msgid "TO_MENU"
 msgstr "Main Menu"
 
-msgid "MAGE_NAME"
-msgstr "Wizard"
+msgid "LIBRARIAN_NAME"
+msgstr "Librarian"
 
-msgid "MAGE_QUOTE"
-msgstr "“Five more minutes …”"
+msgid "LIBRARIAN_QUOTE"
+msgstr "“Shh! You too, dragon.”"
 
-msgid "BARBARIAN_NAME"
-msgstr "Barbarian"
+msgid "WEAPONSMITH_NAME"
+msgstr "Weaponsmith"
 
-msgid "BARBARIAN_QUOTE"
-msgstr "“We've got time, Kurt.”"
+msgid "WEAPONSMITH_QUOTE"
+msgstr "“Just testing the blade.”"
 
-msgid "ARCHER_NAME"
-msgstr "Archer"
+msgid "TAILOR_NAME"
+msgstr "Tailor"
 
-msgid "ARCHER_QUOTE"
-msgstr "“I’ll write to Gran about this.”"
+msgid "TAILOR_QUOTE"
+msgstr "“I can patch that up.”"
 
-msgid "EXPLORER_NAME"
-msgstr "Adventurer"
+msgid "CARTOGRAPHER_NAME"
+msgstr "Cartographer"
 
-msgid "EXPLORER_QUOTE"
-msgstr "“I know a shortcut.”"
+msgid "CARTOGRAPHER_QUOTE"
+msgstr "“That peak is new.”"
 
 msgid "SLOT_ACTIVE"
 msgstr "Active"
@@ -74,3 +77,168 @@ msgstr "Passive"
 
 msgid "SLOT_FLEX"
 msgstr "Flexible"
+
+msgid "DRAFT_PICK"
+msgstr "Choose two cards"
+
+msgid "DRAFT_ROUND"
+msgstr "Pick %d / 3"
+
+msgid "DECK_DISCIPLINE"
+msgstr "Discipline"
+
+msgid "DECK_ORIGIN"
+msgstr "Origin"
+
+msgid "DECK_MELEE"
+msgstr "Melee"
+
+msgid "DECK_ASSASSIN"
+msgstr "Assassin"
+
+msgid "DECK_RANGED"
+msgstr "Ranged"
+
+msgid "DECK_FIRE"
+msgstr "Fire"
+
+msgid "DECK_WATER"
+msgstr "Water"
+
+msgid "DECK_BUFF"
+msgstr "Buff"
+
+msgid "DECK_DEBUFF"
+msgstr "Debuff"
+
+msgid "DECK_NATURE"
+msgstr "Nature"
+
+msgid "DECK_ARCANE"
+msgstr "Arcane"
+
+msgid "DECK_CRAFT"
+msgstr "Craft"
+
+msgid "DECK_TOTAL"
+msgstr "Total"
+
+msgid "OPPONENTS"
+msgstr "Opponents"
+
+msgid "DECK_CLICK"
+msgstr "Click the i to manage your deck"
+
+msgid "DECK_PENDING"
+msgstr "Deck management is not available yet."
+
+msgid "OPPONENTS_PENDING"
+msgstr "The opponent overview is not available yet."
+
+msgid "DRAFT_COLLECTION"
+msgstr "Picked cards"
+
+msgid "DRAFT_DONE"
+msgstr "Your abilities"
+
+msgid "DRAFT_READY"
+msgstr "Ready for the first battle"
+
+msgid "DRAFT_COOLDOWN"
+msgstr "Cooldown  %d s"
+
+msgid "CARD_FIREBALL"
+msgstr "Fireball"
+
+msgid "EFFECT_FIREBALL"
+msgstr "Deals 12 damage. The target burns for 3 seconds."
+
+msgid "CARD_FROST"
+msgstr "Ice shard"
+
+msgid "EFFECT_FROST"
+msgstr "Deals 8 damage and slows the target for 2 seconds."
+
+msgid "CARD_SHIELD"
+msgstr "Steel shield"
+
+msgid "EFFECT_SHIELD"
+msgstr "Reduces damage from each hit by 2."
+
+msgid "CARD_LEAF"
+msgstr "Healing leaf"
+
+msgid "EFFECT_LEAF"
+msgstr "Restores 4 health every 3 seconds."
+
+msgid "CARD_BOLT"
+msgstr "Lightning"
+
+msgid "EFFECT_BOLT"
+msgstr "Hits two enemies for 7 damage each."
+
+msgid "CARD_VENOM"
+msgstr "Venom"
+
+msgid "EFFECT_VENOM"
+msgstr "Poisons the target for 5 seconds. Poison deals 3 damage per second."
+
+msgid "CARD_SLASH"
+msgstr "Blade strike"
+
+msgid "EFFECT_SLASH"
+msgstr "Deals 10 damage. Deals double damage to wounded targets."
+
+msgid "CARD_FEATHER"
+msgstr "Lightfoot"
+
+msgid "EFFECT_FEATHER"
+msgstr "Increases dodge chance by 10%."
+
+msgid "CARD_WAVE"
+msgstr "Tidal wave"
+
+msgid "EFFECT_WAVE"
+msgstr "Deals 6 damage to all enemies."
+
+msgid "CARD_HEART"
+msgstr "Lifeblood"
+
+msgid "EFFECT_HEART"
+msgstr "Increases maximum health by 20."
+
+msgid "CARD_SUN"
+msgstr "Sunlight"
+
+msgid "EFFECT_SUN"
+msgstr "Restores 12 health and removes poison."
+
+msgid "CARD_MOON"
+msgstr "Moonlight"
+
+msgid "EFFECT_MOON"
+msgstr "Each dodge restores 5 health."
+
+msgid "CARD_ARROW"
+msgstr "Hunting shot"
+
+msgid "EFFECT_ARROW"
+msgstr "Deals 9 damage to the enemy with the least health."
+
+msgid "CARD_HAMMER"
+msgstr "Forge fire"
+
+msgid "EFFECT_HAMMER"
+msgstr "Gain a 15-point shield at the start of combat."
+
+msgid "CARD_EYE"
+msgstr "Eagle eye"
+
+msgid "EFFECT_EYE"
+msgstr "Increases critical hit chance by 12%."
+
+msgid "CARD_ROSE"
+msgstr "Thorn rose"
+
+msgid "EFFECT_ROSE"
+msgstr "Melee attackers take 4 damage when they hit you."

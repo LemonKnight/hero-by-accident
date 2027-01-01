@@ -21,6 +21,9 @@ msgstr "Beenden"
 msgid "FULLSCREEN"
 msgstr "Vollbild"
 
+msgid "TRANSITIONS"
+msgstr "Übergangsanimationen aktivieren"
+
 msgid "LANGUAGE"
 msgstr "Sprache"
 
@@ -42,29 +45,29 @@ msgstr "Deine Wahl"
 msgid "TO_MENU"
 msgstr "Zum Hauptmenü"
 
-msgid "MAGE_NAME"
-msgstr "Zauberer"
+msgid "LIBRARIAN_NAME"
+msgstr "Bibliothekarin"
 
-msgid "MAGE_QUOTE"
-msgstr "„Noch fünf Minuten …“"
+msgid "LIBRARIAN_QUOTE"
+msgstr "„Psst! Auch du, Drache.“"
 
-msgid "BARBARIAN_NAME"
-msgstr "Barbar"
+msgid "WEAPONSMITH_NAME"
+msgstr "Waffenschmied"
 
-msgid "BARBARIAN_QUOTE"
-msgstr "„Wir haben Zeit, Kurt.“"
+msgid "WEAPONSMITH_QUOTE"
+msgstr "„Ich teste nur die Klinge.“"
 
-msgid "ARCHER_NAME"
-msgstr "Bogenschützin"
+msgid "TAILOR_NAME"
+msgstr "Schneiderin"
 
-msgid "ARCHER_QUOTE"
-msgstr "„Das schreib ich Oma.“"
+msgid "TAILOR_QUOTE"
+msgstr "„Ich flick das schon.“"
 
-msgid "EXPLORER_NAME"
-msgstr "Abenteurer"
+msgid "CARTOGRAPHER_NAME"
+msgstr "Kartograf"
 
-msgid "EXPLORER_QUOTE"
-msgstr "„Ich kenne eine Abkürzung.“"
+msgid "CARTOGRAPHER_QUOTE"
+msgstr "„Der Berg ist neu.“"
 
 msgid "SLOT_ACTIVE"
 msgstr "Aktiv"
@@ -74,3 +77,168 @@ msgstr "Passiv"
 
 msgid "SLOT_FLEX"
 msgstr "Flexibel"
+
+msgid "DRAFT_PICK"
+msgstr "Wähle zwei Karten"
+
+msgid "DRAFT_ROUND"
+msgstr "Auswahl %d / 3"
+
+msgid "DECK_DISCIPLINE"
+msgstr "Disziplin"
+
+msgid "DECK_ORIGIN"
+msgstr "Herkunft"
+
+msgid "DECK_MELEE"
+msgstr "Nahkampf"
+
+msgid "DECK_ASSASSIN"
+msgstr "Assassine"
+
+msgid "DECK_RANGED"
+msgstr "Fernkampf"
+
+msgid "DECK_FIRE"
+msgstr "Feuer"
+
+msgid "DECK_WATER"
+msgstr "Wasser"
+
+msgid "DECK_BUFF"
+msgstr "Stärkung"
+
+msgid "DECK_DEBUFF"
+msgstr "Schwächung"
+
+msgid "DECK_NATURE"
+msgstr "Natur"
+
+msgid "DECK_ARCANE"
+msgstr "Arkan"
+
+msgid "DECK_CRAFT"
+msgstr "Handwerk"
+
+msgid "DECK_TOTAL"
+msgstr "Gesamt"
+
+msgid "OPPONENTS"
+msgstr "Gegner"
+
+msgid "DECK_CLICK"
+msgstr "Klick auf das i für die Deckverwaltung"
+
+msgid "DECK_PENDING"
+msgstr "Die Deckverwaltung ist noch nicht verfügbar."
+
+msgid "OPPONENTS_PENDING"
+msgstr "Die Gegnerübersicht ist noch nicht verfügbar."
+
+msgid "DRAFT_COLLECTION"
+msgstr "Gewählte Karten"
+
+msgid "DRAFT_DONE"
+msgstr "Deine Fähigkeiten"
+
+msgid "DRAFT_READY"
+msgstr "Bereit für den ersten Kampf"
+
+msgid "DRAFT_COOLDOWN"
+msgstr "Abklingzeit  %d s"
+
+msgid "CARD_FIREBALL"
+msgstr "Feuerball"
+
+msgid "EFFECT_FIREBALL"
+msgstr "Verursacht 12 Schaden. Das Ziel brennt 3 Sekunden lang."
+
+msgid "CARD_FROST"
+msgstr "Eissplitter"
+
+msgid "EFFECT_FROST"
+msgstr "Verursacht 8 Schaden und verlangsamt das Ziel für 2 Sekunden."
+
+msgid "CARD_SHIELD"
+msgstr "Stahlschild"
+
+msgid "EFFECT_SHIELD"
+msgstr "Verringert den Schaden jedes Treffers um 2."
+
+msgid "CARD_LEAF"
+msgstr "Heilblatt"
+
+msgid "EFFECT_LEAF"
+msgstr "Stellt alle 3 Sekunden 4 Leben wieder her."
+
+msgid "CARD_BOLT"
+msgstr "Blitzschlag"
+
+msgid "EFFECT_BOLT"
+msgstr "Trifft zwei Gegner für je 7 Schaden."
+
+msgid "CARD_VENOM"
+msgstr "Gifttrank"
+
+msgid "EFFECT_VENOM"
+msgstr "Vergiftet das Ziel für 5 Sekunden. Gift verursacht 3 Schaden pro Sekunde."
+
+msgid "CARD_SLASH"
+msgstr "Klingenhieb"
+
+msgid "EFFECT_SLASH"
+msgstr "Verursacht 10 Schaden. Gegen verwundete Ziele verdoppelt sich der Schaden."
+
+msgid "CARD_FEATHER"
+msgstr "Federleicht"
+
+msgid "EFFECT_FEATHER"
+msgstr "Erhöht die Chance auszuweichen um 10 %."
+
+msgid "CARD_WAVE"
+msgstr "Flutwelle"
+
+msgid "EFFECT_WAVE"
+msgstr "Verursacht bei allen Gegnern 6 Schaden."
+
+msgid "CARD_HEART"
+msgstr "Herzblut"
+
+msgid "EFFECT_HEART"
+msgstr "Erhöht dein maximales Leben um 20."
+
+msgid "CARD_SUN"
+msgstr "Sonnenlicht"
+
+msgid "EFFECT_SUN"
+msgstr "Heilt dich um 12 Leben und entfernt Gift."
+
+msgid "CARD_MOON"
+msgstr "Mondlicht"
+
+msgid "EFFECT_MOON"
+msgstr "Jedes Ausweichen heilt dich um 5 Leben."
+
+msgid "CARD_ARROW"
+msgstr "Jagdpfeil"
+
+msgid "EFFECT_ARROW"
+msgstr "Trifft den Gegner mit dem wenigsten Leben für 9 Schaden."
+
+msgid "CARD_HAMMER"
+msgstr "Schmiedeglut"
+
+msgid "EFFECT_HAMMER"
+msgstr "Zu Kampfbeginn erhältst du einen Schild mit 15 Stärke."
+
+msgid "CARD_EYE"
+msgstr "Adlerblick"
+
+msgid "EFFECT_EYE"
+msgstr "Erhöht deine Chance auf kritische Treffer um 12 %."
+
+msgid "CARD_ROSE"
+msgstr "Dornenrose"
+
+msgid "EFFECT_ROSE"
+msgstr "Wer dich im Nahkampf trifft, erleidet 4 Schaden."

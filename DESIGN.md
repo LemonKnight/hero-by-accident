@@ -28,9 +28,10 @@ entscheiden, selbst wenn er im Endgame keine Rolle mehr spielt.
 | Bereich | Aktueller Entwurf |
 |---|---|
 | Partie | Acht Draftsitze, bis zu fünf Phasen mit je vier PvP-Runden. Ein Sieger bis Runde 21 ist das Balancingziel. |
-| Draft | Acht Schritte je Phase, verteilt auf 3–2–2–1 vor den Kämpfen. Zwei Picks je Schritt in Phase 1, danach einer. |
-| Karten | 384 Exemplare im regulären Pool. Pro Sitz höchstens 48 Picks über 40 Draftschritte. Jeder Pick zum Studieren kostet eine Karte. |
-| Aufwertung | Zwei gleiche ★ ergeben ★★, zwei gleiche ★★ ergeben ★★★. Drei ★★★ benötigen zwölf Exemplare. |
+| Draft | Acht Schritte je Phase, verteilt auf 3–2–2–1 vor den Kämpfen. Jeder Pick zum Studieren kostet eine Karte. |
+| Karten | Im Spieltest 48 oder 72 Hauptfähigkeiten mit 384 oder 576 Exemplaren und bis zu 48 oder 72 Picks pro Sitz. |
+| Bestand | Bei fünf Hauptplätzen bis zu 13 verschiedene Hauptfähigkeiten inklusive Reserve, zuzüglich möglicher Helden- und Eventboni. Abwürfe sind endgültig. |
+| Aufwertung | Im neuen Testmodell ergeben drei gleiche ★ eine ★★. Für ★★★ braucht es eine besondere Quelle. Das bisherige Modell 1–2–4 dient als Vergleich. |
 | Supports | Bei Levelaufstiegen aus einem eigenen Vorrat auswählen und einer kompatiblen Hauptfähigkeit zuordnen. |
 | Ausscheiden | Bei 0 Spieler-HP oder weniger. Ghosts draften weiter. Bei ungerader Spielerzahl kämpft ein aktiver Held gegen einen Klon. |
 
@@ -127,6 +128,31 @@ Zielmodell werden die Plätze einschließlich Supports neu verteilt.
   Jedes ausgerüstete Exemplar belegt einen Platz.
 
 ### Supportplätze und Buildwechsel
+
+**Bestandslimit pro Spieler.** Das Grundlimit für verschiedene
+Hauptfähigkeiten beträgt 2,5 × Anzahl der Hauptplätze (aufgerundet).
+Heldenfähigkeiten oder Eventbelohnungen können dieses Limit erhöhen.
+Dadurch entstehen keine zusätzlichen Ausrüstungsplätze.
+Ausrüstung und Reserve zählen zusammen.
+Duplikate und Aufwertungen derselben Fähigkeit zählen nur einmal, Supports
+zählen nicht mit. Bei fünf Hauptplätzen sind das 13 verschiedene Fähigkeiten.
+Im Spieltest prüfen, ob sich damit zwei vollständige, unterschiedlich
+besetzte Sets und drei weitere Wechseloptionen ergeben. Dabei die aktiven,
+passiven und flexiblen Plätze des jeweiligen Helden berücksichtigen.
+
+**Abwerfen beim Draften.** Überschreitet die Auswahl eines Draftschritts
+das Limit, wählt der Spieler vor der Bestätigung aus, welche Fähigkeiten
+er abwirft, bis das Limit wieder eingehalten ist. Bei zwei Picks wird die
+Auswahl gemeinsam geprüft. Weitere Exemplare bekannter Fähigkeiten
+benötigen keinen zusätzlichen Platz.
+
+**Dauerhafter Abwurf.** Abgeworfene Exemplare scheiden für den Rest
+des Runs aus dem Spiel aus und kehren nicht in den Draftpool zurück.
+Andere Exemplare derselben Fähigkeit bleiben im Spiel.
+
+**Testregel für den Abwurf.** Auch neu gewählte Fähigkeiten dürfen direkt
+abgeworfen werden. Die Vorschau zeigt alle betroffenen Exemplare und
+Aufwertungen, denn erst das letzte Exemplar gibt den Platz frei.
 
 Ein Support belegt einen eigenen Platz und wirkt nur auf die Fähigkeit am
 zugehörigen Hauptplatz. Der Held legt die Verteilung fest. Hat ein Held
@@ -412,7 +438,13 @@ Für diesen Vergleich sollte der eigene Bonus unberücksichtigt bleiben.
 
 ### Aufwertungen
 
-**Arbeitsmodell für Hauptfähigkeiten.** Zwei Exemplare derselben Fähigkeit
+**Neues Testmodell.** Drei Exemplare derselben Hauptfähigkeit ergeben
+eine ★★. Die zweite Aufwertung auf ★★★ ist nur über eine besondere Quelle
+möglich, etwa ein Event oder eine Fähigkeit des Schmieds. So können Spieler
+im Draft um die erste Aufwertung konkurrieren. Wie häufig die zweite
+Aufwertung angeboten wird, bleibt offen.
+
+**Bisheriges Vergleichsmodell 1–2–4.** Zwei Exemplare derselben Fähigkeit
 und Sternstufe ergeben eines der nächsten Stufe. Für ★★★ braucht man vier
 Originalkarten. Damit bleiben Aufwertungen auch bei 42 bis 48 verschiedenen
 Fähigkeiten erreichbar. Die Synergiepunkte 2–3–5 sind ein eigener Testvorschlag.
@@ -440,7 +472,32 @@ Synergiestufe vorführen und anschließend die Wahl des Modus anbieten.
 
 ### Gemeinsamer Kartenpool
 
-Alle acht Sitze haben bis zu 48 Picks. Der reguläre Pool umfasst daher
+**Mehr Kombinationen bei überschaubarer Reserve.** Der Draftpool bestimmt,
+welche Kombinationen in einer Partie möglich sind. Das persönliche Limit
+bestimmt, wie viele Optionen beim Umbau vor einem Kampf gleichzeitig zur
+Wahl stehen. So kann der Draft mehr Fähigkeiten anbieten, ohne die Reserve
+entsprechend zu vergrößern. Bei vollem Bestand muss der Spieler abwägen,
+ob eine neue Triggerkette oder ein Konter gegen den nächsten Gegner den
+Verlust einer bisherigen Option rechtfertigt.
+
+**Verteilung für beide Spieltestvarianten.** Jede Hauptfähigkeit kommt
+3n + 2 Mal vor. Die zwei zusätzlichen Exemplare erlauben Konkurrenz um
+die letzte reguläre Aufwertung. Supports haben einen eigenen Vorrat.
+
+| Seltenheit | Exemplare je Fähigkeit | Max. reguläre Aufwertungen je Fähigkeit | 48 Fähigkeiten | 72 Fähigkeiten |
+|---|---:|---:|---:|---:|
+| Gewöhnlich | 11 | 3 | 16 × 11 | 24 × 11 |
+| Selten | 8 | 2 | 16 × 8 | 24 × 8 |
+| Episch | 5 | 1 | 16 × 5 | 24 × 5 |
+| Gesamt | | | 384 | 576 |
+
+Bei einer epischen Fähigkeit kann höchstens ein Spieler drei Exemplare
+sammeln. Halten zwei Spieler je zwei, entscheidet das fünfte Exemplar.
+Ein dritter Spieler kann es gezielt nehmen und abwerfen, um beiden die
+Aufwertung zu verwehren. Im Test beobachten, wie oft dafür ein Pick
+geopfert wird, der auch zum Studieren verfügbar wäre.
+
+**Bisherige Simulation mit 1–2–4.** Alle acht Sitze haben bis zu 48 Picks. Der reguläre Pool umfasst daher
 genau 384 Exemplare aktiver und passiver Fähigkeiten. Supports haben einen
 eigenen Vorrat. Erreicht die Partie Phase 5, liegen beim Öffnen der
 letzten Packs alle übrigen Karten im Umlauf. Ihre Verteilung bleibt geheim.
@@ -503,7 +560,27 @@ Phase einen spürbaren Auftakt. Wer den Ablauf einmal gelernt hat, kann in
 jeder Phase gleich planen. Im Spieltest prüfen, ob die Wartezeit bis zum
 ersten Kampf passt. Ob Events zusätzliche Karten vergeben, bleibt offen.
 
-**Warum ab Phase 2 nur ein Pick?** Zwei Picks aus einem 8er-Pack würden
+**Spieltest zur Draftdauer.** Bei 40 Draftschritten und 20 Kämpfen zwei
+Varianten mit gleichem Bestandslimit und gleichen Aufwertungsregeln vergleichen.
+Die erste hat 48 Hauptfähigkeiten und bis zu 48 Picks pro Sitz (2–1–1–1–1
+Picks je Schritt nach Phase), die zweite 72 und bis zu 72 Picks (2–2–2–2–1).
+Bei einem Pick pro Schritt startet jedes Pack mit acht Karten, bei zwei
+Picks mit 16 Karten.
+
+Je Phase die Zeit vom Öffnen der Packs bis zur letzten Bestätigung messen
+und den Draftanteil an der gesamten Spielzeit ausweisen. Pro Spieler
+Auswahlzeit, Zeit für Abwürfe und Wartezeit auf andere getrennt erfassen.
+Nach dem Run fragen, ab wann sich der Draft zu lang angefühlt hat und ob
+die zusätzlichen Picks noch zu interessanten Buildwechseln geführt haben.
+
+**Spannungsbogen als Testhypothese.** Zu Phasenbeginn können volle Packs
+neue Kombinationen eröffnen. Wenn die Auswahl schrumpft, kann sich die
+Aufmerksamkeit auf den nächsten Gegner und den Umbau aus der Reserve
+verlagern. Im Spieltest nachfragen, ob die letzten Picks als willkommene
+Pause oder als Leerlauf erlebt werden und ob der nächste Phasenbeginn
+wieder spannende Entscheidungen bringt.
+
+**Warum im 48er-Draft ab Phase 2 nur ein Pick?** Zwei Picks aus einem 8er-Pack würden
 bei acht Spielern nur vier Packs zeigen. Mit einem Pick sieht jeder alle
 acht Packs. Wer eine Aufwertung nimmt, muss unter Umständen dem
 Nachbarn eine starke Karte überlassen. Auch nach dem ersten Ausscheiden
@@ -1215,7 +1292,7 @@ bleiben, ist die wichtigste ungeprüfte Annahme.
 | Risiko | Worauf wir beim Testen achten sollten |
 |---|---|
 | Zu wenig brauchbare Karten | Wie oft passen weder Effekte noch Platztypen oder Synergien zum Build? Im letzten Schritt verbleibende Auswahl und Häufigkeit des Studierens messen. |
-| Häufigkeit der Aufwertungen | Drei ★★★ kosten zwölf Karten. Das sind 25 % von 48 Karten ohne Studieren und rund 32 % von 38 Karten bei zweimaligem Studieren je Phase. Für jede Fähigkeit erfassen, ob vier Exemplare angeboten, genommen, kombiniert und ausgerüstet wurden. |
+| Häufigkeit der Aufwertungen | Im neuen Modell je Seltenheit erfassen, wie oft drei Exemplare angeboten, genommen und kombiniert wurden und die ★★ zum Einsatz kam. Aufwertungen durch besondere Quellen separat zählen. Für den Vergleich mit 1–2–4 die bisherigen Vierergruppen auswerten. |
 | Frühes Studieren dominiert | Sichert ein früher XP-Vorsprung wiederholt die erste Supportwahl? Prüfen, wann Spieler für eine Aufwertung, einen Konter oder einen Gegenpick auf XP verzichten. |
 | Einseitige Supportwahl | Wie häufig wählen verschiedene Builds denselben Support zuerst? Wie oft bleiben Plätze wegen fehlender Kompatibilität leer? |
 | Vorhersehbare oder beliebige Bots | Starre Bots lassen sich ausnutzen. Bei zufälligen Picks verlieren Draftsignale ihren Wert. Prüfen, ob ein Bot auf Konkurrenz reagiert und wann sich ein Wechsel auszahlt. |

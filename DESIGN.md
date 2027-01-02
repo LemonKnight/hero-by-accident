@@ -29,8 +29,8 @@ entscheiden, selbst wenn er im Endgame keine Rolle mehr spielt.
 |---|---|
 | Partie | Acht Draftsitze, bis zu fünf Phasen mit je vier PvP-Runden. Ein Sieger bis Runde 21 ist das Balancingziel. |
 | Draft | Acht Schritte je Phase, verteilt auf 3–2–2–1 vor den Kämpfen. Jeder Pick zum Studieren kostet eine Karte. |
-| Karten | Im Spieltest 48 oder 72 Hauptfähigkeiten mit 384 oder 576 Exemplaren und bis zu 48 oder 72 Picks pro Sitz. |
-| Bestand | Bei fünf Hauptplätzen bis zu 13 verschiedene Hauptfähigkeiten inklusive Reserve, zuzüglich möglicher Helden- und Eventboni. Abwürfe sind endgültig. |
+| Karten | **Klarer Favorit für den Spieltest sind 72 Hauptfähigkeiten** mit 576 Exemplaren und bis zu 72 Picks pro Sitz. Als Vergleich dienen 48 Fähigkeiten mit 384 Exemplaren und bis zu 48 Picks. |
+| Bestand | Bei fünf Hauptplätzen bis zu 13 verschiedene Hauptfähigkeiten inklusive Reserve, zuzüglich möglicher Helden- und Eventboni. Abwürfe bleiben aus dem Draftpool entfernt. |
 | Aufwertung | Im neuen Testmodell ergeben drei gleiche ★ eine ★★. Für ★★★ braucht es eine besondere Quelle. Das bisherige Modell 1–2–4 dient als Vergleich. |
 | Supports | Bei Levelaufstiegen aus einem eigenen Vorrat auswählen und einer kompatiblen Hauptfähigkeit zuordnen. |
 | Ausscheiden | Bei 0 Spieler-HP oder weniger. Ghosts draften weiter. Bei ungerader Spielerzahl kämpft ein aktiver Held gegen einen Klon. |
@@ -146,9 +146,15 @@ er abwirft, bis das Limit wieder eingehalten ist. Bei zwei Picks wird die
 Auswahl gemeinsam geprüft. Weitere Exemplare bekannter Fähigkeiten
 benötigen keinen zusätzlichen Platz.
 
-**Dauerhafter Abwurf.** Abgeworfene Exemplare scheiden für den Rest
-des Runs aus dem Spiel aus und kehren nicht in den Draftpool zurück.
-Andere Exemplare derselben Fähigkeit bleiben im Spiel.
+**Grundregel für den Abwurf.** Abgeworfene Exemplare bleiben für den Rest
+des Runs aus dem Draftpool entfernt. Ohne ausdrückliche Sonderregel kann
+niemand mehr auf sie zugreifen.
+
+**Optionale Ausnahme für Heldenfähigkeiten und Belohnungen.** Ein Effekt
+könnte einem Spieler erlauben, eine aus dem Spiel entfernte Karte direkt
+in seinen Bestand zu übernehmen. Für das gezielte Denien ist vor allem
+der Zugriff auf gegnerische Abwürfe interessant. Ob solche Effekte auch
+andere entfernte Karten wie verfallene Packreste erreichen, bleibt offen.
 
 **Testregel für den Abwurf.** Auch neu gewählte Fähigkeiten dürfen direkt
 abgeworfen werden. Die Vorschau zeigt alle betroffenen Exemplare und
@@ -472,6 +478,12 @@ Synergiestufe vorführen und anschließend die Wahl des Modus anbieten.
 
 ### Gemeinsamer Kartenpool
 
+**Bevorzugter Entwurf mit 72 Hauptfähigkeiten.** Der größere Pool soll
+mehr ungewöhnliche Triggerketten und situative Konter ermöglichen. Die
+Entscheidung bleibt bis zum Vergleich mit 48 Fähigkeiten offen. Im Test
+zählt, ob Spieler die zusätzlichen Kombinationen tatsächlich nutzen und
+wie sie den Zeitaufwand für Auswahl und Abwürfe bewerten.
+
 **Mehr Kombinationen bei überschaubarer Reserve.** Der Draftpool bestimmt,
 welche Kombinationen in einer Partie möglich sind. Das persönliche Limit
 bestimmt, wie viele Optionen beim Umbau vor einem Kampf gleichzeitig zur
@@ -493,9 +505,12 @@ die letzte reguläre Aufwertung. Supports haben einen eigenen Vorrat.
 
 Bei einer epischen Fähigkeit kann höchstens ein Spieler drei Exemplare
 sammeln. Halten zwei Spieler je zwei, entscheidet das fünfte Exemplar.
-Ein dritter Spieler kann es gezielt nehmen und abwerfen, um beiden die
-Aufwertung zu verwehren. Im Test beobachten, wie oft dafür ein Pick
-geopfert wird, der auch zum Studieren verfügbar wäre.
+Ein dritter Spieler kann das fünfte Exemplar nehmen und behalten. Damit
+blockiert er beide Aufwertungen sicher, bindet aber einen Platz, wenn die
+Fähigkeit neu für ihn ist. Wirft er sie sofort ab, spart er den Platz,
+riskiert aber, dass ein Gegner mit Zugriff auf Abwürfe die Aufwertung
+doch noch schafft. Im Test beobachten, wann Spieler dafür einen Platz
+freihalten und wann sie lieber abwerfen oder studieren.
 
 **Bisherige Simulation mit 1–2–4.** Alle acht Sitze haben bis zu 48 Picks. Der reguläre Pool umfasst daher
 genau 384 Exemplare aktiver und passiver Fähigkeiten. Supports haben einen
@@ -504,7 +519,7 @@ letzten Packs alle übrigen Karten im Umlauf. Ihre Verteilung bleibt geheim.
 Zusätzliche Eventkarten müssten separat berücksichtigt werden.
 
 **Zwei simulierte Varianten.** Die Angaben zählen Fähigkeiten × Exemplare.
-Die endgültige Seltenheitsverteilung ist offen.
+Die folgenden Verteilungen gelten nur für die bisherigen Simulationen.
 
 | Seltenheit | 42 Fähigkeiten | 48 Fähigkeiten | Max. ★★★ je Fähigkeit bei 1–2–4 |
 |---|---:|---:|---:|
@@ -1329,7 +1344,7 @@ So lassen sich Inhalte erweitern, sobald der Ablauf mit wenigen Karten trägt.
    ausgelösten Reaktion bis zum Ergebnis durchspielen. Kampfprotokoll,
    Spieler-HP und XP nach jedem Kampf prüfen.
 3. **Den vollständigen Verlauf erproben.** Bis zu fünf Draftphasen mit
-   einer neutralen Arena, 42–48 Hauptfähigkeiten, sechs Herkünften und
+   einer neutralen Arena, bevorzugt 72 Hauptfähigkeiten (48 zum Vergleich), sechs Herkünften und
    sieben Disziplinen testen. Ausscheiden, Ghosts, Klone und das Spielende
    einbeziehen. Die Vergleichssimulation um Studieren und Supportwahl
    erweitern. Mit gleichen Start-Seeds Levelzeitpunkte, Auswahlreihenfolge,

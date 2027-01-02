@@ -251,3 +251,30 @@ msgstr "Dornenrose"
 
 msgid "EFFECT_ROSE"
 msgstr "Wer dich im Nahkampf trifft, erleidet 4 Schaden."
+
+msgid "DRAFT_CHOICES"
+msgstr "Karten %d   ·   Studieren %d"
+
+msgid "STUDY"
+msgstr "Studieren (+%d XP)"
+
+msgid "RESET_STUDY"
+msgstr "Studieren zurücksetzen"
+
+msgid "SUPPORT_PICK"
+msgstr "Support wählen · Tier %s"
+
+msgid "SUPPORT_HINT"
+msgstr "Zuordnung über ⓘ"
+
+msgid "POOL_LEFT"
+msgstr "Im Pool verfügbar"
+
+msgid "RESERVE"
+msgstr "Reserve"
+
+msgid "UPGRADE"
+msgstr "Aufwerten"
+
+msgid "UPGRADE_WARNING"
+msgstr "Dauerhaft auf %d ★ aufwerten?\nPlätze 2 → 1 · Punkte je Synergie %d → %d"

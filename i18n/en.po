@@ -251,3 +251,30 @@ msgstr "Thorn rose"
 
 msgid "EFFECT_ROSE"
 msgstr "Melee attackers take 4 damage when they hit you."
+
+msgid "DRAFT_CHOICES"
+msgstr "Cards %d   ·   Study %d"
+
+msgid "STUDY"
+msgstr "Study (+%d XP)"
+
+msgid "RESET_STUDY"
+msgstr "Reset study"
+
+msgid "SUPPORT_PICK"
+msgstr "Choose support · Tier %s"
+
+msgid "SUPPORT_HINT"
+msgstr "Assign via ⓘ"
+
+msgid "POOL_LEFT"
+msgstr "Available in pool"
+
+msgid "RESERVE"
+msgstr "Reserve"
+
+msgid "UPGRADE"
+msgstr "Upgrade"
+
+msgid "UPGRADE_WARNING"
+msgstr "Permanently upgrade to %d ★?\nSlots 2 → 1 · Points per synergy %d → %d"

@@ -201,22 +201,152 @@ dieselben Keywords Bezug nehmen.
 - **HP-Skalierung.** Die maximalen Lebenspunkte eines Helden im Kampf
   müssen im Verlauf der Partie steigen. Idealerweise können Spieler durch
   eigene Entscheidungen beeinflussen, wie sich ihre maximalen HP entwickeln.
-- **Decay.** Ein Decay-System muss jedes Duell in endlicher Zeit beenden,
+- **Decay.** Mit Einbruch der Nacht setzt Decay ein. Er muss jedes Duell
+  in endlicher Zeit beenden,
   selbst wenn sich beide Helden dauerhaft stärker heilen, als sie Schaden
   erleiden.
 
+### Tempo und laufende Abklingzeiten
+
+Ändert sich das Tempo, bleibt der erreichte Fortschritt jeder laufenden
+Abklingzeit erhalten. Das neue Tempo gilt sofort für den verbleibenden
+Anteil, sowohl bei Beschleunigung als auch bei Verlangsamung.
+
+Beispiel: Nach 5 Sekunden bei 0 % Tempo ist eine Fähigkeit mit 10 Sekunden
+Basisabklingzeit zur Hälfte bereit. Steigt das Tempo auf +50 %, benötigt
+die zweite Hälfte bei gleichbleibendem Tempo noch 5 / 1,5 ≈ 3,33 Sekunden.
+Die Fähigkeit ist somit nach insgesamt rund 8,33 Sekunden bereit.
+
+### Snapshotting zum Zeitpunkt der Aktion
+
+Bei Ausführung einer Aktion hält die Simulation die für ihre Effekte
+relevanten Werte des ausführenden Helden fest. Auch spätere Schadens- und
+Heilungsticks dieser Aktion verwenden diese Werte. Läuft etwa nach dem
+Feuerball ein Schadensbonus aus, behält der bereits ausgelöste Brand
+seine Stärke. Später erhaltene Boni verstärken ihn ebenfalls nicht.
+Die Defensive des Ziels wird bei jedem Treffer und jedem Schadenstick
+neu ausgewertet. Ein nachträglich aktivierter Schild schützt also auch
+vor den nächsten Ticks eines bereits laufenden Brands. Eine abgelaufene
+Schadensreduktion wirkt ab diesem Zeitpunkt nicht mehr.
+Jeder Tick startet weiterhin eine eigene Triggerkette.
+
+### Heilung, Schaden und Reflexion
+
+- Überheilung bei vollen HP löst standardmäßig keine Heilungstrigger aus.
+  Eine Heldenfähigkeit kann diese Regel ausdrücklich ändern.
+- Ein vollständig blockierter Angriff zählt nie als Treffer. Vollständig
+  blockierter Schaden zählt nur dann als erlittener Schaden, wenn eine
+  Heldenfähigkeit dies ausdrücklich vorsieht.
+- Selbstschaden löst Trigger für erlittenen Schaden aus.
+- DoT-Ticks zählen als Schaden und lösen keine Treffertrigger aus.
+- Lebensentzug berechnet sich aus dem tatsächlich verursachten Schaden
+  nach allen Reduktionen. Er zählt als Heilung und folgt der Überheilungsregel.
+  Selbstschaden und der von einem Schild absorbierte Anteil gewähren keinen
+  Lebensentzug.
+- Bei nichtkritischem Schaden gilt für Lebensentzug die volle Heil-Kritchance.
+  War der auslösende Schaden kritisch, beträgt die Chance auf eine kritische
+  Heilung durch Lebensentzug die positive Differenz zwischen
+  Heil- und normaler Kritchance. Bei 35 % Heil- und 20 % normaler Kritchance
+  sind es 15 %, bei gleicher oder niedrigerer Heil-Kritchance 0 %.
+- Reflektierter Schaden kann Lebensentzug und andere Schadenstrigger
+  auslösen. Eine erneute Reflexion ist ausgeschlossen.
+- DoT-Ticks und reflektierter Schaden können weitere DoTs anwenden. Die
+  Anwendung bleibt in der laufenden Triggerkette. Erst die später fälligen
+  Ticks starten jeweils eine eigene Kette.
+- Heilung kann kritisch ausfallen. HoT- und DoT-Ticks können das
+  standardmäßig nicht.
+
+### HP-Kosten von Fähigkeiten (zurückgestellt)
+
+Für den ersten Prototyp sind keine Fähigkeiten mit HP-Kosten vorgesehen.
+Sobald eine konkrete Fähigkeit sie benötigt, die folgenden Überlegungen
+an ihrem Beispiel prüfen.
+
+**Grundregel.** HP-Kosten zählen nicht als Selbstschaden. Würde die Zahlung
+die HP auf 0 oder darunter senken, bleibt die Fähigkeit einsatzbereit,
+ohne dass ihre Abklingzeit beginnt.
+
+**Vorschlag zur erneuten Prüfung.** Ein Action-Tick wäre ein logischer
+Schritt nach Abschluss aller für denselben Zeitpunkt fälligen Triggerketten.
+So könnte eine Heilung eine blockierte Fähigkeit noch am selben Zeitpunkt
+ermöglichen. Jede blockierte Fähigkeit würde pro Zeitpunkt höchstens einmal
+erneut geprüft. Anschließend würden die neu entstandenen Ketten vollständig
+abgearbeitet. Dafür wäre kein festes Zeitraster nötig, das kleine
+Tempounterschiede verschlucken könnte.
+
+**Offene Frage bei gleichzeitigen Kosten.** Reichen die HP nur für einen
+Teil der Fähigkeiten, könnte die Platzierung die Reihenfolge bestimmen.
+Von links nach rechts würden unbezahlbare Fähigkeiten übersprungen und
+die Kosten jeder bezahlbaren Fähigkeit sofort reserviert. Bei 25 HP und
+Kosten von 20, 15 und 10 HP käme nur die erste Fähigkeit zum Zug.
+Ob die Platzierung diese strategische Bedeutung erhalten soll, bleibt offen.
+
+### Tod und gleichzeitige Ereignisse
+
+Sobald ein Held 0 HP oder weniger erreicht, gilt er unwiderruflich als tot.
+Negative HP bleiben erhalten. Die Simulation verarbeitet alle für exakt
+denselben Zeitpunkt fälligen Ketten vollständig, eine nach der anderen.
+Auch als tot markierte Helden führen alle fälligen Aktionen und Reaktionen
+aus, einschließlich Heilung und Lebensentzug. Eine Heilung kann den
+HP-Endstand erhöhen, hebt die Todesmarkierung aber nicht auf.
+
+Erst danach entscheidet der Kampfstand. Ist nur ein Held als tot markiert,
+verliert er. Sind beide als tot markiert, gelten folgende Regeln:
+
+- Haben beide am Ende wieder mehr als 0 HP, gewinnt der höhere Anteil
+  der verbleibenden HP an den jeweiligen maximalen HP.
+- Andernfalls gewinnt der höhere HP-Endstand. So gewinnt 0 gegen −5
+  und −5 gegen −20.
+- Bei exaktem Gleichstand im maßgeblichen Vergleich verlieren beide.
+  Für den Vergleich zählen die ungerundeten Werte.
+
 ### Trigger und Auslösungsketten
 
-**Jeder konkrete Trigger darf pro Kette höchstens einmal auslösen.** Alle
-unmittelbaren Folgeereignisse beider Helden teilen dieselbe Kette, auch
-über verschiedene Zweige hinweg. Eine unabhängige reguläre Auslösung
-beginnt eine neue Kette. Für die Umsetzung pro Kette die bereits ausgelösten
-Trigger je ausgerüstetem Exemplar, Heldenfähigkeit und Synergiebonus erfassen.
+**Arbeitsmodell für den Spieltest: einmal pro Zweig.** Ein Trigger darf
+auf jedes passende Ereignis reagieren, sofern er dieses Ereignis weder
+direkt noch indirekt selbst ausgelöst hat. Jeder Zweig übernimmt nur die
+Trigger-IDs seiner eigenen Vorgeschichte. Zwei ausgerüstete Exemplare
+derselben Fähigkeit haben getrennte Trigger-IDs. Auch die Trigger von
+Heldenfähigkeiten und Synergieboni werden einzeln erfasst.
+
+**Warum wir diese Variante zuerst testen.** Ein Treffer löst Heilung A
+und Heilung B aus. Wer „Bei jeder Heilung Brand verursachen“ gewählt hat,
+erwartet für beide Heilungen eine Reaktion. Beide Zweige dürfen denselben
+Brandtrigger auslösen, unabhängig davon, welche Heilung zuerst erfolgt.
+Wie sich die beiden Brandanwendungen stapeln, regelt der Statuseffekt.
+
+**Bisherige Alternative: einmal pro Kette.** Eine gemeinsame Liste sperrt
+jeden ausgelösten Trigger für alle weiteren Zweige derselben Kette. Das
+begrenzt die Zahl der Reaktionen und vereinfacht die Verarbeitung. Im
+Beispiel löst aber nur die erste Heilung Brand aus. Für Spieler ist schwer
+erkennbar, warum die zweite Heilung trotz passender Kartenbedingung keinen
+Brand auslöst.
+Die Alternative bleibt bis nach ausführlichen Spieltests offen.
+
+**Änderbarkeit der Triggersperre.** Zunächst nur die Sperre pro Zweig
+implementieren. Die Kampfengine bündelt an einer Stelle, wie sie die
+Triggerhistorie weitergibt, prüft und ergänzt. So lässt sich die Regel
+später ändern, ohne Karten, Fähigkeiten oder einzelne Effekte anzupassen.
+Die Sperre pro Kette bleibt eine dokumentierte Alternative. Ein automatisierter
+Test prüft die beiden Brandanwendungen bei Heilung A und B sowie die Sperre
+bei einer Rückkopplung.
+
+**Spieltests.** Vor der ersten Auflösung fragen, wie oft die Spieler Brand
+erwarten, ohne die Sperrregel vorab zu erklären. Danach getrennt erheben,
+ob sie den Ablauf erklären können und ob ihnen das Bauen und Spielen
+der Kombination Spaß macht. Bei stark verzweigten
+Builds zusätzlich beobachten, wie viele Reaktionen entstehen und ob das
+Kampfprotokoll verständlich bleibt.
+
+**Kettengrenzen.** Alle unmittelbaren Folgeereignisse beider Helden teilen
+dieselbe Ketten-ID. Innerhalb einer laufenden Kette kann keine neue starten.
+Die Simulation arbeitet die Kette vollständig ab, bevor sie das nächste
+unabhängige Ereignis verarbeitet.
 
 Beispielsweise löst erlittener Schaden eine Heilung aus. Ein Synergiebonus
 erlaubt kritische Heilungen. Ein weiterer Trigger reagiert auf die kritische
 Heilung mit einem Feuerball. Löst dessen Schaden über Lebensentzug erneut
-eine kritische Heilung aus, darf derselbe Feuerballtrigger in dieser Kette
+eine kritische Heilung aus, darf derselbe Feuerballtrigger auf diesem Zweig
 kein zweites Mal reagieren. Solche Verbindungen sollen unterschiedliche
 Builds ermöglichen. Im Test prüfen, ob generische Multiplikatoren wie
 kritische Trefferchance trotzdem in fast jedem Build zur Pflicht werden.
@@ -225,15 +355,31 @@ kritische Trefferchance trotzdem in fast jedem Build zur Pflicht werden.
 einmal ausgelöste Regeneration mehrfach heilen lassen. Der Trigger der
 Regeneration selbst wurde nur einmal ausgelöst.
 
-**Offene Testfrage zu periodischen Effekten.** Beginnt jeder einzelne
-Schadens- oder Heilungstick eine neue Kette? Dafür spricht, dass beide
-Seiten von häufigen Ereignissen profitieren können. Ein Brandtick mit
+**Periodische Effekte im Arbeitsmodell.** Jeder zeitversetzte Schadens-
+oder Heilungstick startet bei Fälligkeit eine eigene Kette. Ein Feuerball
+und das unmittelbare Anwenden von Brand teilen eine Ketten-ID. Jeder
+spätere Brandtick erhält eine neue. So können beide Seiten von häufigen
+Ereignissen profitieren. Ein Brandtick mit
 10 Schaden kann eine gegnerische Heilung um 15 HP auslösen und gleichzeitig
-die offensiven Trigger des Angreifers aktivieren. Bei einer gemeinsamen Kette
-für den gesamten Zauber reagiert jeder Trigger höchstens einmal. Beide
-Varianten auf zeitversetzte Rückkopplungen prüfen, besonders wenn ein Tick
+die offensiven Trigger des Angreifers aktivieren. Im Spieltest auf
+zeitversetzte Rückkopplungen achten, besonders wenn ein Tick
 einen weiteren Brand erzeugen kann. Die Kettengrenzen bei Mehrfachausführung
 und verzögerten Wiederholungen sind ebenfalls offen.
+
+### Schutz vor übermäßig vielen Auslösungen
+
+Kreative Kombinationen sollen sich entfalten können. Im regulären Kampf
+gibt es daher kein pauschales Limit für die Anzahl der Triggerauslösungen.
+
+- **Stapelregeln.** Für jeden Statuseffekt festlegen, wie erneute Anwendungen
+  Stärke, Dauer und Anzahl der Stapel verändern. Besonders prüfen, ob sich
+  periodische Effekte durch ihre eigenen Ticks unbegrenzt vermehren können.
+- **Technische Obergrenze.** Ein Sicherheitslimit schützt die Simulation
+  vor Überlastung. Wird es erreicht, den Fall als Simulationsfehler melden.
+  Keine Reaktionen stillschweigend verwerfen und daraus einen Sieger ableiten.
+- **Diagnoseprotokoll.** Bei ungewöhnlich vielen Ereignissen Zeitpunkt,
+  Ketten-ID, beteiligte Fähigkeiten und Auslösungen je Trigger erfassen.
+  So lässt sich erkennen, welche Wechselwirkung die Ereigniszahl erhöht.
 
 ### Herkunft und Disziplin
 
@@ -318,10 +464,13 @@ ihres Besitzers. Wer sich auf Konkurrenz einlässt, trägt die Folgen dauerhaft.
 Gibt es nur vier Exemplare einer epischen Fähigkeit, genügt ein einziger
 gegnerischer Pick, um die eigene ★★★ im regulären Draft auszuschließen.
 
-Die verfügbare Anzahl jeder Fähigkeit ist jederzeit einsehbar. Sie umfasst
-ungeöffnete Exemplare und noch nicht gewählte Karten in zirkulierenden Packs.
-Die Verteilung auf fremde Packs bleibt verborgen. Nach jedem abgeschlossenen
-Draftschritt werden die Zahlen für Mensch und Bots gleichzeitig aktualisiert.
+Der Poolbestand umfasst ungeöffnete Exemplare und noch nicht gewählte Karten
+in zirkulierenden Packs. Die Verteilung auf fremde Packs bleibt verborgen.
+Zu Beginn des Draftabschnitts vor jedem Kampf werden Poolbestand und
+Gegnerdecks gleichzeitig für Menschen und aktive Bots festgehalten.
+Während der 3, 2, 2 oder 1 Draftschritte zieht jeder Sitz vom angezeigten
+Bestand nur seine eigenen bestätigten Karten ab. Fremde Picks und verfallene
+Restkarten fließen erst zu Beginn des nächsten Abschnitts in die Anzeige ein.
 
 ### Ablauf einer Phase
 
@@ -375,6 +524,21 @@ Build entsteht und spätere Einzelpicks noch interessante Entscheidungen bieten.
 
 Packs sollen garantierte Seltenheiten mit zufällig bestimmten Karten verbinden.
 Die Chance auf seltenere Fähigkeiten steigt im Verlauf der Partie.
+
+**Verteilung der Seltenheiten.** Die Gewichte gelten je Ziehung ohne
+Zurücklegen. Sobald eine Seltenheit im ungeöffneten Vorrat erschöpft ist,
+verteilt sich ihre Chance proportional auf die übrigen Gewichte. Die 64
+gezogenen Karten werden vor der Verteilung auf die acht Sitze gemischt.
+
+| Phase | Gewöhnlich | Selten | Episch |
+|---|---:|---:|---:|
+| 1 (fest je Pack) | 14 | 2 | 0 |
+| 2 | 55 % | 35 % | 10 % |
+| 3 | 35 % | 45 % | 20 % |
+| 4 | 25 % | 45 % | 30 % |
+
+In Phase 5 werden alle 64 übrigen Exemplare zufällig verteilt. Ab Phase 2
+kann ein Pack keine, eine oder mehrere epische Karten enthalten.
 
 **Startpacks als Balancingtest.** Jedes der acht Startpacks enthält genau
 zwei seltene (blaue) und 14 gewöhnliche Karten. Das ergibt 16 seltene und
@@ -519,11 +683,25 @@ Im Test prüfen, ob dieser Vorteil frühes Studieren zu attraktiv macht.
 Offen sind die Zahl der Supports und Exemplare pro Tier sowie die Auswahl
 für den letzten Spieler, wenn kaum noch kompatible Supports übrig sind.
 
-### Deckverwaltung und Gegnerübersicht im Draft
+### Deckverwaltung, Pool- und Gegnerübersicht im Draft
 
 Der eigene Draft soll ohne Gegneranalyse spielbar sein. Gegnerdecks und
 Poolzahlen sind auf Abruf zugänglich. Beim Öffnen und Schließen der
 Detailansichten bleiben Pack, markierte Karten und geplante XP-Picks erhalten.
+
+**Poolübersicht als Kartenkatalog.** Ein kleines Symbol neben „Gegner“ öffnet
+jederzeit die „Kartenübersicht“. Neue Spieler sollen hier entdecken können,
+welche Fähigkeiten es im Spiel gibt und was sie bewirken. Die Übersicht zeigt
+alle regulären Draftkarten nach Seltenheit gruppiert, auch bei leerem Bestand.
+Bild, Name und Effekt stehen im Vordergrund.
+
+Am Rand jeder Karte steht in kleinerer, gut lesbarer Schrift der bekannte
+Bestand im Verhältnis zur ursprünglichen Anzahl, etwa „4/12“. Ein dezenter
+Hinweis unter der Liste erklärt die Zahlen, etwa „Verfügbar / gesamt · Stand
+vor Kampf 3 · eigene Picks bereits abgezogen“. Niedrige Bestände erhalten
+keine Warnfarbe und lösen keine Meldung aus. Wer während des Abschnitts einschätzen
+will, welche Fähigkeiten umkämpft sind, kann die durchgekreuzten Karten in
+den weitergereichten Packs vergleichen.
 
 **Eigenes Deck.** Beim Überfahren des eingekreisten i neben dem Deck erscheint
 eine Kurzstatistik. Sie trennt Herkunft und Disziplin und zählt je Synergie
@@ -609,6 +787,20 @@ bei Bedarf Material für ein Wiki.
 
 ### Arenen
 
+Jede Arena hat einen eigenen Hintergrund mit freiem Blick auf den Himmel.
+Den Himmel möglichst als separate Ebene gestalten, die sich in allen
+Arenen wiederverwenden lässt. Helligkeit und Farben des Himmels verändern
+sich mit der Kampfzeit stufenlos vom Tag bis in die Nacht. Die allmähliche
+Dämmerung kündigt Decay an.
+
+Optional kann ein Filter die Arena im selben Maß wie den Himmel abdunkeln.
+Die Zeitleiste und Kampfmeldungen bleiben vom Filter ausgenommen, damit
+sie auch bei Nacht gut lesbar sind.
+
+Für den sichtbaren Nachtbeginn und den Start von Decay gilt derselbe
+Zeitpunkt in der Kampfsimulation. So bleiben Himmel und Kampfgeschehen
+auch bei einem Wechsel der Wiedergabegeschwindigkeit synchron.
+
 Die Standardarena jeder Phase ist von Beginn an bekannt. Ihre Kampfbedingungen
 fließen in die langfristige Planung ein. Eventbelohnungen können eine eigene
 Arena oder die jeweilige Standardarena für künftige Kämpfe festlegen.
@@ -667,6 +859,84 @@ nicht. Beginnen etwa zwei Finalisten Runde 21 mit 16 und 1 HP, kann der
 erste bei unverändert 10 Schaden verlieren und mit 6 HP weiterspielen.
 Der Draftprototyp endet unabhängig davon nach der Anzeige für Runde 21.
 
+### Kampfsimulation und Wiedergabe
+
+Die Simulation berechnet das Duell unabhängig von Bildrate und Animationen.
+Identische Ausgangsbedingungen und derselbe Zufallsseed liefern dieselbe
+Ereignisfolge und dasselbe Ergebnis. Die Darstellung spielt diese Ereignisse
+anschließend ab.
+
+Während der Wiedergabe lässt sich die Animationsgeschwindigkeit jederzeit
+per Knopfdruck ändern, zum Beispiel mit 0,5×, 1×, 2× und 4×. Der Wechsel
+wirkt sofort ab der aktuellen Position. „Überspringen“ führt direkt zum
+Kampfergebnis. In beiden Fällen bleiben Simulation, Ergebnis und vollständiges
+Kampfprotokoll unverändert.
+
+### Kampfansicht mit gemeinsamer Zeitleiste (Entwurf)
+
+Links steht der eigene Avatar, rechts der gegnerische. Dazwischen zeigt
+eine gemeinsame Zeitleiste oben die eigenen Aktionen und unten die des
+Gegners. Beide Reihen verwenden denselben Zeitmaßstab. Gleichzeitig
+fällige Aktionen stehen dadurch direkt übereinander.
+
+Für den ersten Layouttest eine feste Jetzt-Markierung vorsehen. Die Symbole
+anstehender aktiver Fähigkeiten wandern auf sie zu. Ändert sich das Tempo,
+verschieben sich die betroffenen Symbole entsprechend der verbleibenden
+Abklingzeit. Für die Vorschau zählt der aktuelle Kampfzustand, damit die
+Zeitleiste keine späteren Überraschungen aus der Simulation vorwegnimmt.
+
+Die Zeitleiste zeigt als ersten Testwert höchstens die nächsten zehn
+Sekunden Kampfzeit. Sobald der Nachtbeginn in dieses Zeitfenster fällt,
+erscheint eine senkrechte Linie durch beide Aktionsreihen. Darüber steht
+vorläufig „Ermüdung“. Die Linie bewegt sich kontinuierlich auf die
+Jetzt-Markierung zu und erreicht sie genau mit dem Einsetzen von Decay.
+
+Wirkt das Hauptduell allein zu leer, als Variante zwei zusätzliche Reihen
+mit verkleinerten Ansichten der übrigen laufenden Duelle testen. Diese
+Ansichten kommen ohne Zeitleisten aus. Prüfen, ob die Aktionen und
+Kampfmeldungen im eigenen Duell weiterhin auf einen Blick erkennbar sind.
+
+### Tödliche Treffer in der Kampfansicht
+
+Sobald ein Held 0 HP oder weniger erreicht, bleibt sein Avatar erkennbar
+und erhält eine dauerhafte Markierung für den Rest des Duells. Als Varianten
+einen roten Filter mit dem Schriftzug „Tödlich getroffen“ oder eine
+Schwarz-Weiß-Darstellung testen. Die Markierung bleibt auch nach einer
+Heilung auf positive HP sichtbar. Sie kennzeichnet den tödlichen Treffer,
+ohne den Kampfausgang vorwegzunehmen. Bei beidseitig tödlichen Treffern
+kann der Held noch gewinnen. Der Avatar wird durchgehend beibehalten.
+
+Die Ergebnisanzeige erklärt eine Niederlage trotz positiver HP anhand
+des entscheidenden Ereignisses. Beispiel bei einseitigem tödlichem Treffer:
+„Feuerball senkte deine HP auf −3. Die anschließende Heilung auf 12 HP
+konnte den tödlichen Treffer nicht rückgängig machen.“ Bei zwei tödlich
+getroffenen Helden zeigt sie stattdessen den entscheidenden Vergleich
+der HP-Endstände oder der prozentualen HP-Anteile.
+
+### Schwebende Schadenszahlen (Scrolling Combat Text)
+
+Kampfmeldungen steigen neben dem betroffenen Helden kurz auf und blenden
+aus. Für beide Helden gilt aus Sicht des Spielers dieselbe Anordnung:
+
+- Links erscheint eingehender Schaden.
+- Rechts erscheinen Heilung, Schild, Block und Ausweichen.
+
+Die Zahlen kommen ohne Plus- und Minuszeichen aus. Farben helfen, die
+Schadensquelle auf einen Blick zu erkennen.
+Physischer Schaden und Blutung erscheinen rot, Gift giftgrün, Feuer und Brand
+orange. Heilung erscheint hellgrün.
+Schon in der Standardansicht ergänzen gut unterscheidbare Symbole die Farben,
+etwa ein Tropfen für Gift und eine Flamme für Feuer. So lassen sich Gift
+und Heilung auch ohne Unterscheidung der Grüntöne erkennen.
+Aus der Farbzuordnung allein ergeben sich keine Schadensarten,
+Resistenzen oder anderen Spielregeln.
+
+**Optionaler Modus für bessere Lesbarkeit.** Als ersten Entwurf größere
+Zahlen und Symbole, kräftige Konturen und kontrastreiche Hintergründe
+für das Kampfprotokoll vorsehen. Im Spieltest mit Menschen mit eingeschränktem
+Sehvermögen prüfen, ob die Anzeigen auch bei überlappenden Effekten und
+unterschiedlichen Wiedergabegeschwindigkeiten lesbar bleiben.
+
 ### Kampfprotokoll
 
 Nach jedem Duell muss sich der Kampf im Detail nachvollziehen lassen.
@@ -674,8 +944,10 @@ Im laufenden Kampf darf der Spieler dem Geschehen folgen, ohne jede
 Einzelreaktion lesen zu müssen. Das Protokoll ist bei Bedarf zugänglich.
 
 Für den ersten Test pro Ereignis Zeitpunkt, Quelle, Ziel, tatsächlich
-angewandten Effekt und auslösendes Ereignis erfassen. Zusammengehörige
-Reaktionen beider Helden lassen sich anhand ihrer Kette aufklappen.
+angewandten Effekt und auslösendes Ereignis erfassen. Das Protokoll zeigt
+standardmäßig eine kompakte Zeile je Triggerkette mit Zeitpunkt, Auslöser
+und den wichtigsten Auswirkungen auf beide Helden. Beim Aufklappen werden
+die einzelnen Ereignisse mit ihren jeweiligen Folgeaktionen sichtbar.
 So kann der Spieler etwa von einem tödlichen Feuerball zu der kritischen
 Heilung zurückgehen, die ihn ausgelöst hat. Eine Übersicht je Fähigkeit
 kann Schaden, Heilung, Schilde sowie Auslösungen und Ausführungen getrennt
@@ -832,12 +1104,13 @@ die Auswahl passender Ersatzfähigkeiten.
 1. **Kampfsystem.**
    - Steigen die maximalen Kampf-HP pro Phase, pro Kampfrunde oder durch
      Heldenlevel? Welche Entscheidungen kann der Spieler dabei treffen?
-   - Wann setzt Decay ein und wie wirkt er? Welche Builds begünstigt oder
+   - Nach welcher Kampfdauer beginnt die Nacht und wie wirkt Decay?
+     Welche Builds begünstigt oder
      benachteiligt die jeweilige Variante?
    - Wie werden gleichzeitig einsatzbereite Fähigkeiten abgewickelt und
      mehrere Verkürzungen der Abklingzeit verrechnet?
-   - Wie funktionieren Angriffe, Attribute, Ressourcen, Statusveränderungen,
-     Siegbedingungen und die Auflösung gleichzeitiger Eliminierungen?
+   - Wie funktionieren Angriffe, Attribute, Ressourcen, Statusveränderungen
+     und weitere Siegbedingungen?
 2. **Fähigkeiten und Plätze.** Wie verteilen sich die acht bis zehn Plätze
    pro Held auf Hauptfähigkeiten und Supports? Sind alle Plätze von Beginn
    an verfügbar? Wie groß ist die Reserve und zählt sie für Synergien?
@@ -873,13 +1146,19 @@ Der Godot-4-Prototyp umfasst Hauptmenü, Heldenauswahl und alle fünf
 Draftphasen. [Der Ablauftest](tests/draft_flow.gd) prüft 40 Draftschritte
 mit 48 genommenen Karten bis zur Anzeige von Runde 21. Die Kämpfe sind
 überspringbare Platzhalter. Ausscheiden und Events werden noch nicht
-simuliert. Das Startpack enthält alle 16 Beispielkarten
-einmal, spätere Packs eine zufällige Hälfte. Blitzschlag und Schmiedeglut
-sind vorläufig selten. Für jeden Schritt wird ein neues Beispielpack gemischt
-und die passende Anzahl früherer Picks zufällig markiert. Ein gemeinsamer
-Pool, tatsächlich zirkulierende Packs, Studieren und Supportwahl fehlen noch.
-Die Deckstatistik ist vorhanden. Deckverwaltung und Gegnerübersicht zeigen
-beim Öffnen noch einen Hinweis. Aufwertungen und Kampfprotokoll sind geplant.
+simuliert. Sieben Bots wählen zufällig und studieren mit 20 % Wahrscheinlichkeit
+einmal pro Schritt, solange das XP bringt. Die acht Packs rotieren gemeinsam.
+Der Testpool verteilt 192 gewöhnliche, 128 seltene und 64 epische Karten
+möglichst gleichmäßig auf sechs gewöhnliche, sechs seltene und vier epische
+Beispielfähigkeiten. Zwei zufällige seltene Fähigkeiten erhalten je ein
+zusätzliches Exemplar (22 statt 21). Restkarten verfallen nach acht Schritten.
+
+Übersprungene Kämpfe geben sofort 4 XP. Vor dem nächsten Kampf wählen die
+Sitze ihre Supports in der Reihenfolge der erreichten Schwellen. Jedes Tier
+enthält vorläufig drei aktive, drei passive und zwei flexibel zuweisbare
+Supports. Über das i lassen sich Supports zuordnen und Karten manuell
+aufwerten. Die Gegneransicht zeigt die Decks vom Rundenbeginn. Ausrüstung,
+konkrete Supporteffekte und Kampfprotokoll stehen noch aus.
 
 **Lesbarkeit der Karten.** Der Rahmen vermittelt die Seltenheit auch bei
 Hover, Auswahl, im eigenen Deck und bei entnommenen Karten. Für gewöhnliche

@@ -193,8 +193,6 @@ func _begin_draft(hero: Dictionary) -> void:
 	draft = Draft.new()
 	draft.hero = hero
 	draft.closed.connect(_return_to_menu)
-	draft.deck_requested.connect(draft.show_notice.bind("DECK_PENDING"))
-	draft.opponents_requested.connect(draft.show_notice.bind("OPPONENTS_PENDING"))
 	$Center.add_child(draft)
 	_resume()
 

@@ -1,13 +1,20 @@
 extends Control
 
 signal closed
-signal deck_requested
-signal opponents_requested
+const State = preload("res://draft_state.gd")
+const SLOT_NAMES := ["SLOT_ACTIVE", "SLOT_PASSIVE", "SLOT_FLEX"]
+var state: State
+var player: State.Seat
+var study := Button.new()
+var planned := 0
+var recent := []
+var choosing := false
+var stats := Label.new()
 
 const Selection = preload("res://hero_selection.gd")
 const ICONS = preload("res://assets/ui/draft_icons.png")
 const GOLD = Color("ffcf7a")
-enum Rarity { COMMON, RARE, EPIC, LEGENDARY }
+const Rarity = State.Rarity
 const FRAME_COLORS = {
 	Rarity.COMMON: Color("9695a1"),
 	Rarity.RARE: Color("389eff"),
@@ -18,7 +25,11 @@ const STEPS := [3, 2, 2, 1]
 const PICKS_PER_PHASE := [2, 1, 1, 1, 1]
 
 
-const RARITIES = {"BOLT": Rarity.RARE, "HAMMER": Rarity.RARE}
+const RARITIES = {
+	"BOLT": Rarity.RARE, "HAMMER": Rarity.RARE, "VENOM": Rarity.RARE,
+	"FEATHER": Rarity.RARE, "HEART": Rarity.RARE, "WAVE": Rarity.RARE,
+	"SUN": Rarity.EPIC, "MOON": Rarity.EPIC, "EYE": Rarity.EPIC, "ROSE": Rarity.EPIC,
+}
 # Atlas order, with sample cooldowns in seconds. Zero denotes a passive ability.
 const CARDS = {
 	"FIREBALL": 4,
@@ -55,15 +66,7 @@ const ORIGINS = {
 	"CRAFT": ["SHIELD", "SLASH", "HEART", "HAMMER"],
 }
 
-class DeckCard:
-	var key: String
-	var stars := 1
-
-	func _init(id: String) -> void:
-		key = id
-
 var final_round := STEPS.size() * PICKS_PER_PHASE.size() + 1
-var steps_per_phase: int = STEPS.reduce(func(total: int, n: int): return total + n, 0)
 var battle := 1
 var step := 0
 var taken_count := 0
@@ -76,7 +79,7 @@ var pick_limit: int:
 	get: return PICKS_PER_PHASE[phase]
 
 var hero: Dictionary
-var owned: Array[DeckCard] = []
+var owned: Array[State.DeckCard]
 var info := Button.new()
 var summary := Panel.new()
 var picks: Array[Button] = []
@@ -97,12 +100,12 @@ var cooldown := Label.new()
 var confirm := Button.new()
 var back := Button.new()
 var opponents := Button.new()
-var notice := Label.new()
-var notice_timer := Timer.new()
-
 
 
 func _ready() -> void:
+	state = State.new(CARDS.keys(), RARITIES, Selection.HEROES, hero)
+	player = state.seats[0]
+	owned = player.owned
 	custom_minimum_size = Vector2(960, 540)
 	_panel(Rect2(20, 12, 258, 160))
 	_panel(Rect2(288, 12, 184, 160))
@@ -146,27 +149,19 @@ func _ready() -> void:
 	back.pressed.connect(closed.emit)
 	_place(opponents, Rect2(216, 477, 126, 42))
 	opponents.text = "OPPONENTS"
-	opponents.pressed.connect(opponents_requested.emit)
-	_label(notice, "", Rect2(20, 448, 920, 27), 15, GOLD)
-	add_child(notice_timer)
-	notice_timer.one_shot = true
-	notice_timer.timeout.connect(notice.hide)
-	visibility_changed.connect(notice.hide)
+	opponents.pressed.connect(_details.bind(true))
+	_label(stats, "", Rect2(20, 183, 210, 42), 16, GOLD)
+	_place(study, Rect2(710, 183, 230, 42))
+	study.pressed.connect(_study)
 	_place(confirm, Rect2(652, 477, 288, 42))
 	confirm.pressed.connect(_confirm)
 	_deal()
 
 
-func show_notice(message: String) -> void:
-	notice.text = message
-	notice.show()
-	notice_timer.start(2.5)
-
-
 func _setup_info() -> void:
 	info.text = "i"
 	info.mouse_default_cursor_shape = CURSOR_POINTING_HAND
-	info.pressed.connect(deck_requested.emit)
+	info.pressed.connect(_details.bind(false))
 	info.add_theme_font_size_override("font_size", 15)
 	info.add_theme_color_override("font_color", GOLD)
 	for state in ["normal", "hover", "pressed", "focus"]:
@@ -177,7 +172,7 @@ func _setup_info() -> void:
 	summary.add_theme_stylebox_override("panel", _style(Color("171829"), GOLD))
 	summary.mouse_filter = MOUSE_FILTER_IGNORE
 	summary.z_index = 5
-	_place(summary, Rect2(482, 12, 458, 384))
+	_place(summary, Rect2(482, 12, 458, 430))
 	summary.hide()
 	summary.draw.connect(_draw_summary)
 	info.mouse_entered.connect(_show_summary)
@@ -223,7 +218,11 @@ func _draw_summary() -> void:
 		y += 36
 	summary.draw_line(Vector2(15, y-23), Vector2(443, y-23), Color("926f46"))
 	_summary_row(y, tr("DECK_TOTAL"), _counts(CARDS.keys()), GOLD)
-	summary.draw_string(get_theme_default_font(), Vector2(12, 369), tr("DECK_CLICK"),
+	for i in player.supports.size():
+		var support: Dictionary = player.supports[i]
+		summary.draw_string(get_theme_default_font(), Vector2(16 + 219 * (i % 2), 362 + 21 * floori(i / 2.0)),
+			_support_caption(support, support.slot), HORIZONTAL_ALIGNMENT_LEFT, 215, 13, Color.WHITE)
+	summary.draw_string(get_theme_default_font(), Vector2(12, 412), tr("DECK_CLICK"),
 		HORIZONTAL_ALIGNMENT_CENTER, 434, 14, GOLD)
 
 
@@ -406,25 +405,28 @@ func _preview(key: String) -> void:
 
 
 func _deal() -> void:
-	var pack := CARDS.keys()
-	pack.shuffle()
-	pack.resize(steps_per_phase * pick_limit)
-	heading.text = "DRAFT_PICK" if pick_limit == 2 else "DRAFT_SINGLE"
-	# Simulate earlier picks before sorting so rarity cannot bias the draw.
-	for key in pack.slice(0, taken_count):
+	var pack := state.packs[0]
+	taken_count = pack.taken.size()
+	for key in pack.taken:
 		grid.add_child(_card(key, false, true))
-	var available := pack.slice(taken_count)
-	available.sort_custom(func(a: String, b: String) -> bool:
-		return RARITIES.get(a, Rarity.COMMON) > RARITIES.get(b, Rarity.COMMON)
-	)
-	for key in available:
+	for key in pack.available:
 		grid.add_child(_card(key, false))
+	study.show()
+	_update_count()
+
+
+func _study() -> void:
+	planned = (planned + 1) % (pick_limit + 1)
+	while picks.size() + planned > pick_limit:
+		picks.front().button_pressed = false
 	_update_count()
 
 
 func _toggle(enabled: bool, button: Button) -> void:
 	if enabled:
-		if picks.size() == pick_limit:
+		if planned + picks.size() == pick_limit and planned:
+			planned -= 1
+		elif picks.size() == pick_limit:
 			var previous: Button = picks.pop_front()
 			previous.button_pressed = false
 		picks.append(button)
@@ -435,8 +437,14 @@ func _toggle(enabled: bool, button: Button) -> void:
 
 func _update_count() -> void:
 	progress.text = tr("DRAFT_ROUND") % [phase + 1, battle, step + 1, steps_this_round]
-	confirm.text = "%s  (%d/%d)" % [tr("CONFIRM_PICK"), picks.size(), pick_limit]
-	confirm.disabled = picks.size() != pick_limit
+	heading.text = tr("DRAFT_CHOICES") % [picks.size(), planned]
+	var gain := 0
+	for i in planned:
+		gain += player.reward(i)
+	study.text = tr("STUDY") % player.reward(planned) if planned < pick_limit else tr("RESET_STUDY")
+	stats.text = "Lv. %d   ·   %d XP  (+%d)" % [1 + player.supports.size(), player.xp, gain]
+	confirm.text = "%s  (%d/%d)" % [tr("CONFIRM_PICK"), picks.size() + planned, pick_limit]
+	confirm.disabled = picks.size() + planned != pick_limit
 
 
 func _clear_grid() -> void:
@@ -448,32 +456,39 @@ func _clear_grid() -> void:
 
 
 func _confirm() -> void:
+	if choosing:
+		return
 	if showing_battle:
 		if battle == final_round:
 			closed.emit()
 			return
+		state.finish_battle()
 		battle += 1
+		recent.clear()
+		_clear_grid()
 		if battle == final_round:
 			_show_battle()
 			return
 		showing_battle = false
 		step = 0
 		if (battle - 1) % STEPS.size() == 0:
-			taken_count = 0
-		_clear_grid()
+			state.open_phase(phase)
 		_deal()
 		resume()
 		return
 
-	if picks.size() != pick_limit:
+	if picks.size() + planned != pick_limit:
 		return
+	var keys := []
 	for button in picks:
-		var key: String = button.get_meta("key")
-		collection.add_child(_card(key, true))
-		owned.append(DeckCard.new(key))
-	_layout_deck()
-	taken_count += picks.size()
+		keys.append(button.get_meta("key"))
+	recent.append_array(keys)
+	for i in planned:
+		keys.append("")
+	state.play(keys, pick_limit)
+	_refresh_collection()
 	picks.clear()
+	planned = 0
 	step += 1
 	_clear_grid()
 	if step == steps_this_round:
@@ -483,18 +498,61 @@ func _confirm() -> void:
 		resume()
 
 
+func _refresh_collection() -> void:
+	for child in collection.get_children():
+		collection.remove_child(child)
+		child.queue_free()
+	for card in owned:
+		var button := _card(card.key, true)
+		collection.add_child(button)
+		if card.stars > 1:
+			var stars := Label.new()
+			stars.text = "★".repeat(card.stars)
+			stars.add_theme_color_override("font_color", GOLD)
+			stars.add_theme_constant_override("outline_size", 4)
+			button.add_child(stars)
+	_layout_deck()
+
+
 func _show_battle() -> void:
-	showing_battle = true
-	confirm.disabled = false
-	confirm.text = "TO_MENU" if battle == final_round else "DRAFT_SKIP"
-	if battle < final_round:
-		for card in owned.slice(-steps_this_round * pick_limit):
-			grid.add_child(_card(card.key, false))
-	progress.text = "DRAFT_DONE"
+	study.hide()
+	state.run_bots()
+	choosing = not state.pending.is_empty()
+	stats.text = "Lv. %d   ·   %d XP" % [1 + player.supports.size() + int(choosing), player.xp]
+	confirm.disabled = choosing
+	if choosing:
+		var tier: int = state.pending.front().tier
+		heading.text = tr("SUPPORT_PICK") % State.TIERS[tier]
+		progress.text = "SUPPORT_HINT"
+		confirm.hide()
+		for i in SLOT_NAMES.size():
+			var count: int = state.stock[tier].count(i)
+			if count:
+				var button := Button.new()
+				button.text = "%s × %d" % [tr(SLOT_NAMES[i]), count]
+				button.custom_minimum_size = Vector2(180, 64)
+				button.pressed.connect(_choose.bind(i))
+				grid.add_child(button)
+	else:
+		showing_battle = true
+		confirm.show()
+		confirm.text = "TO_MENU" if battle == final_round else "DRAFT_SKIP"
+		for key in recent:
+			grid.add_child(_card(key, false))
+		progress.text = "DRAFT_DONE"
 	resume()
 
 
+func _choose(kind_id: int) -> void:
+	state.take_support(kind_id)
+	_clear_grid()
+	_show_battle()
+
+
 func resume() -> void:
+	if choosing:
+		grid.get_child(0).grab_focus()
+		return
 	if showing_battle:
 		heading.text = tr("DRAFT_FINAL" if battle == final_round else "DRAFT_READY") % battle
 		confirm.grab_focus()
@@ -506,6 +564,99 @@ func resume() -> void:
 		_pin(first.get_meta("key"))
 	else:
 		_preview(hovered.get_meta("key") if hovered else pinned_key)
+
+
+func _details(rivals: bool) -> void:
+	summary.hide()
+	var dialog := AcceptDialog.new()
+	dialog.title = "OPPONENTS" if rivals else "DRAFT_COLLECTION"
+	add_child(dialog)
+	dialog.confirmed.connect(dialog.queue_free)
+	dialog.canceled.connect(dialog.queue_free)
+	var scroll := ScrollContainer.new()
+	dialog.add_child(scroll)
+	var rows := VBoxContainer.new()
+	scroll.add_child(rows)
+	rows.size_flags_horizontal = SIZE_EXPAND_FILL
+	if rivals:
+		for i in range(1, State.SEATS):
+			var seat := state.seats[i]
+			_line(rows, "%d · %s" % [i + 1, tr(seat.hero.title)], GOLD)
+			var names := PackedStringArray()
+			for card in seat.snapshot:
+				names.append(tr("CARD_" + card.key))
+			_line(rows, ", ".join(names) if names.size() else "—")
+	else:
+		_deck_rows(rows, dialog)
+	_line(rows, tr("POOL_LEFT"), GOLD)
+	for key in CARDS:
+		_line(rows, "%s   × %d" % [tr("CARD_" + key), state.remaining[key]])
+	dialog.popup_centered(Vector2i(700, 438))
+
+
+func _line(rows: Control, value: String, color := Color.WHITE) -> void:
+	var label := Label.new()
+	label.text = value
+	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	label.add_theme_color_override("font_color", color)
+	rows.add_child(label)
+
+
+func _support_caption(support: Dictionary, slot: int) -> String:
+	var caption := "%s · %s → " % [State.TIERS[support.tier], tr(SLOT_NAMES[support.kind])]
+	if slot < 0:
+		return caption + tr("RESERVE")
+	var target: Dictionary = player.targets()[slot]
+	return caption + "%s %d (#%d)" % [tr(SLOT_NAMES[target.kind]), target.number, slot + 1]
+
+
+func _deck_rows(rows: Control, dialog: AcceptDialog) -> void:
+	for support in player.supports:
+		var options := OptionButton.new()
+		rows.add_child(options)
+		options.add_item(_support_caption(support, -1), 0)
+		var slots := player.targets()
+		for i in slots.size():
+			if support.kind != 2 and slots[i].kind != support.kind:
+				continue
+			var caption := _support_caption(support, i)
+			for other in player.supports:
+				if other.slot == i and other != support:
+					caption += "   (%s → %s)" % [State.TIERS[other.tier], tr("RESERVE")]
+			options.add_item(caption, i + 1)
+			if support.slot == i:
+				options.select(options.item_count - 1)
+		options.item_selected.connect(func(index: int):
+			player.assign(support, options.get_item_id(index) - 1)
+			dialog.queue_free()
+			_details(false)
+		)
+	_line(rows, tr("DRAFT_COLLECTION"), GOLD)
+	for card in owned:
+		var caption := tr("CARD_" + card.key) + "  " + "★".repeat(card.stars)
+		if not player.partner(card):
+			_line(rows, caption)
+			continue
+		var button := Button.new()
+		button.text = caption + "   ·   " + tr("UPGRADE")
+		rows.add_child(button)
+		button.pressed.connect(_upgrade.bind(card, dialog))
+
+
+func _upgrade(card: State.DeckCard, dialog: AcceptDialog) -> void:
+	var check := ConfirmationDialog.new()
+	dialog.add_child(check)
+	check.title = tr("CARD_" + card.key)
+	check.dialog_text = tr("UPGRADE_WARNING") % [card.stars + 1, 4 if card.stars == 1 else 6,
+		3 if card.stars == 1 else 5]
+	check.canceled.connect(check.queue_free)
+	check.confirmed.connect(func():
+		player.upgrade(card)
+		_refresh_collection()
+		dialog.queue_free()
+		_details(false)
+	)
+	check.popup_centered()
 
 
 func _unhandled_input(event: InputEvent) -> void:
